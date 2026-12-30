@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <title>Profile cards · Launch Kit</title>
+    <meta
+      name="description"
+      content="Make a profile card from exact text and your approved local artwork. Inspect the actual PNG, compare treatments and deliberately publish."
+    />
+    <link
+      rel="canonical"
+      href="https://composer-launch-kit.loftwah.workers.dev/profile"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://composer-launch-kit.loftwah.workers.dev/profile"
+    />
+    <meta property="og:title" content="Profile cards · Launch Kit" />
+    <meta
+      property="og:description"
+      content="Make a profile card from text and local artwork. Compare treatments and export a PNG."
+    />
+    <meta
+      property="og:image"
+      content="https://composer-launch-kit.loftwah.workers.dev/brand/launch-kit-social-20261118.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Launch Kit. Icons, profile cards and launch assets. A purple radio with a moth in flight."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Profile cards · Launch Kit" />
+    <meta
+      name="twitter:description"
+      content="Make a profile card from text and local artwork. Compare treatments and export a PNG."
+    />
+    <meta
+      name="twitter:image"
+      content="https://composer-launch-kit.loftwah.workers.dev/brand/launch-kit-social-20261118.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Launch Kit. Icons, profile cards and launch assets. A purple radio with a moth in flight."
+    />
+    <link rel="icon" href="./brand/night-signal-icon-32.png" />
+    <link rel="stylesheet" href="./brand/launcher.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./profile.css" />
+    <script type="module" src="./modules/profile-client.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#editor">Skip to editor</a>
+    <header>
+      <a class="wordmark" href="./">
+        <img
+          src="./brand/apps/launch-kit-20261023-32.png"
+          width="32"
+          height="32"
+          alt=""
+        />
+        <span>Launch Kit<small>by App Composer</small></span>
+      </a>
+      <nav class="app-tools" aria-label="App controls">
+        <button type="button" data-open-apps aria-haspopup="dialog">
+          Apps <kbd>⌘ K</kbd></button
+        ><button
+          id="theme"
+          class="secondary"
+          aria-label="Dark theme"
+          aria-pressed="true"
+          title="Change theme"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main id="editor">
+      <nav class="task-nav" aria-label="Choose what to make">
+        <a href="./profile.html" aria-current="page">Profile card</a>
+        <a href="./?operation=icons">App icons</a><a href="./">Full package</a>
+        <button
+          id="solid-controls"
+          class="secondary"
+          type="button"
+          aria-label="Solid controls"
+          aria-pressed="false"
+          hidden
+        >
+          <span class="material-check" aria-hidden="true"></span>Solid
+        </button>
+      </nav>
+      <section class="intro">
+        <div>
+          <h1>A profile worth opening.</h1>
+          <p>Choose your artwork and download a 1200 × 630 PNG.</p>
+          <p id="device-note">
+            Use a desktop or a phone browser that can choose and save files.
+          </p>
+        </div>
+        <a href="#presets">Choose a treatment</a>
+      </section>
+      <div class="profile-workspace">
+        <section class="live-preview" aria-labelledby="preview-title">
+          <div class="section-heading">
+            <h2 id="preview-title" tabindex="-1">
+              Your actual shared-link image
+            </h2>
+            <span class="small">1200 × 630 PNG</span>
+          </div>
+          <div id="preview" class="social-full"></div>
+          <div class="feedback">
+            <p id="status" role="status" aria-live="polite">
+              Preparing your first card…
+            </p>
+            <button id="cancel" class="text-button" hidden>Cancel</button>
+          </div>
+          <a class="preview-link" id="recover" hidden
+            >Download original PNG from ZIP</a
+          >
+          <a id="add-original" class="preview-link" hidden></a>
+          <div class="actions" id="card-actions">
+            <button id="download" disabled>Download this card</button
+            ><button class="secondary" id="export-recipe" disabled>
+              Save recipe</button
+            ><button class="secondary" id="export-profile" disabled>
+              Save card ZIP
+            </button>
+          </div>
+          <p class="small" id="export-status" role="status">
+            Save a recipe for the settings or a ZIP for the settings and PNG.
+            Keep your original images separately.
+          </p>
+          <details id="private-project" hidden>
+            <summary>Take the artwork to another device</summary>
+            <p id="project-contents" class="small"></p>
+            <p id="project-warning" class="small">
+              Anyone with this ZIP can see the full originals, including cropped
+              areas, file names and embedded location data. It isn’t encrypted.
+              Keep it private.
+            </p>
+            <label class="project-consent"
+              ><input
+                type="checkbox"
+                id="include-originals"
+                autocomplete="off"
+                aria-describedby="project-warning project-contents"
+              />Include the original artwork in this download</label
+            >
+            <button type="button" id="save-project" class="secondary" disabled>
+              Save private project ZIP
+            </button>
+            <p id="project-status" class="small" role="status"></p>
+          </details>
+          <details>
+            <summary>Inspect at full size and feed size</summary>
+            <a id="full" target="_blank" rel="noopener"
+              >Open actual 1200px PNG</a
+            >
+            <div id="feed" class="social-phone"></div>
+            <p class="small">
+              300px feed preview of the same encoded bytes you download.
+            </p>
+          </details>
+          <details>
+            <summary>Recipe, rendering identity and output hash</summary>
+            <pre id="technical"></pre>
+          </details>
+          <a id="return" hidden>Return to your profile</a>
+        </section>
+        <section class="profile-controls" aria-label="Card controls">
+          <div class="open-card">
+            <label class="file-button secondary"
+              >Open saved card<input
+                id="recipe"
+                type="file"
+                multiple
+                accept=".zip,application/zip,.json,application/json,image/png,image/jpeg,image/webp"
+                aria-describedby="recipe-help recipe-status"
+            /></label>
+            <p id="recipe-help">
+              Open a private project ZIP on its own. For a card ZIP or recipe,
+              select the original images with it to keep editing. A card ZIP
+              alone gives you the PNG. You can also open a profile snapshot.
+            </p>
+            <p id="recipe-status" role="status" aria-live="polite"></p>
+          </div>
+          <form id="profile-controls">
+            <fieldset>
+              <legend>Your public words</legend>
+              <label>Name<input name="name" maxlength="100" required /></label
+              ><label
+                >Handle or website<input name="handle" maxlength="100" /></label
+              ><label
+                >Introduction<textarea
+                  name="description"
+                  maxlength="240"
+                  rows="3"
+                ></textarea></label
+              ><label
+                >Image description<textarea
+                  name="alt"
+                  maxlength="500"
+                  rows="2"
+                ></textarea>
+              </label>
+            </fieldset>
+            <fieldset id="presets">
+              <legend>Choose a treatment</legend>
+              <div id="preset-list"></div>
+              <p class="small" id="preset-guidance"></p>
+              <details>
+                <summary>Instructions for a person or agent</summary>
+                <button type="button" class="secondary" id="copy-instructions">
+                  Copy rendering instructions
+                </button>
+                <p class="small" role="status" id="instruction-result"></p>
+                <pre id="agent-instructions" tabindex="-1"></pre>
+                <a href="./presets.json">Machine-readable catalogue</a>
+              </details>
+              <button type="button" id="compare" class="secondary">
+                Compare five treatments
+              </button>
+              <p class="small">
+                See your words and artwork in every layout. Choose a card to
+                keep editing. Save the sheet or individual ZIPs without changing
+                your current card.
+              </p>
+              <div id="comparisons"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Your artwork, if you want it</legend>
+              <p class="small" id="artwork-help">
+                Choose a PNG, JPEG or WebP up to 10 MiB. Your images stay on
+                this device.
+              </p>
+              <label
+                ><span id="portrait-label">Portrait or avatar</span
+                ><input
+                  id="portrait"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-describedby="artwork-help portrait-info"
+              /></label>
+              <p id="portrait-info" class="small" role="status">
+                No portrait selected.
+              </p>
+              <button type="button" id="remove-portrait" class="text-button">
+                Remove portrait</button
+              ><label
+                ><span id="banner-label">Banner, cover or illustration</span
+                ><input
+                  id="banner"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-describedby="artwork-help banner-info"
+              /></label>
+              <p id="banner-info" class="small" role="status">
+                No banner selected.
+              </p>
+              <button type="button" id="remove-banner" class="text-button">
+                Remove banner
+              </button>
+              <details>
+                <summary>Crop, focal position and colours</summary>
+                <div id="crop-controls"></div>
+                <div class="colours">
+                  <label
+                    >Background<input type="color" name="background" /></label
+                  ><label>Text<input type="color" name="ink" /></label
+                  ><label>Accent<input type="color" name="accent" /></label>
+                </div>
+              </details>
+            </fieldset>
+          </form>
+          <a class="preview-link" href="#preview-title"
+            >Review and download your card ↑</a
+          >
+        </section>
+      </div>
+      <section class="finished">
+        <h2>Profile card examples</h2>
+        <p>
+          Fictional examples made by this renderer. Open one to edit its words
+          and treatment.
+        </p>
+        <div class="example-gallery">
+          <button class="example" data-example="river-typography">
+            <img
+              src="./examples/river-typography.png"
+              alt="River Morgan text-first profile card"
+            /><span>Words first · River Morgan</span></button
+          ><button class="example" data-example="night-signal-music">
+            <img
+              src="./examples/night-signal-music.png"
+              alt="Night Signal music card with a purple radio and moth"
+            /><span>Cover artwork · Night Signal</span></button
+          ><button class="example" data-example="field-notes-editorial">
+            <img
+              src="./examples/field-notes-editorial.png"
+              alt="Field Notes editorial card with landscape artwork"
+            /><span>Editorial banner · Field Notes</span></button
+          ><button class="example" data-example="night-signal-artwork">
+            <img
+              src="./examples/night-signal-artwork.png"
+              width="1200"
+              height="630"
+              alt="Night Signal card with a moth and purple radio in a moonlit window"
+            /><span>Artwork-led · Night Signal</span>
+          </button>
+          <button class="example" data-example="tide-pool-limpet">
+            <img
+              src="./examples/tide-pool-limpet.png"
+              width="1200"
+              height="630"
+              loading="lazy"
+              alt="Blue shell with copper rings on a dark Low Tide card"
+            />
+            <span>Tide Pool · Low Tide</span>
+          </button>
+          <button class="example" data-example="tide-pool-satin">
+            <img
+              src="./examples/tide-pool-satin.png"
+              width="1200"
+              height="630"
+              loading="lazy"
+              alt="Soft blue shell on a white Satin Reef card"
+            />
+            <span>Tide Pool · Satin Reef</span>
+          </button>
+        </div>
+      </section>
+      <p>
+        Try a different light in
+        <a href="https://maestro.loftwah.com/share/tide-pool">Tide Pool</a>.
+        Save a frame as a PNG, then choose it as your banner.
+        <a href="https://maestro.loftwah.com/share/tide-pool.zip"
+          >Download the editable scenes</a
+        >.
+      </p>
+      <section class="publication-help">
+        <h2>Choose it. Then publish it.</h2>
+        <p>
+          A downloaded card is a local file. In your Linkarooie owner view,
+          compare it with the current image and deliberately apply it. The
+          existing repository publication command prepares the immutable asset;
+          publish through the guarded route, activate the matching revision,
+          then verify the public result.
+        </p>
+        <p>
+          <a href="./help.html">Local processing and publication help</a> ·
+          <a
+            href="https://github.com/loftwah/app-composer-launch-kit/blob/main/docs/profile-cards.md"
+            >Agent command and rendering contract</a
+          >
+        </p>
+        <details>
+          <summary>Optional artwork assistance</summary>
+          <p>
+            Local rendering needs no model, account or key. Optional artwork
+            generation belongs in a trusted local process with explicit
+            enablement, a deliberate request, a selected provider key and
+            limits. It never runs in this public editor. Keep your approved
+            artwork unless you deliberately choose a replacement.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Launch Kit · independent browser-local processing ·
+      <a href="./">Full launch package</a> ·
+      <a href="https://github.com/loftwah/app-composer-launch-kit"
+        >MIT source</a
+      >
+    </footer>
+    <dialog
+      id="app-navigation"
+      aria-labelledby="app-navigation-title"
+      data-composer-home="https://composer.loftwah.com/"
+    >
+      <div class="dialog-heading">
+        <h2 id="app-navigation-title">Apps and shortcuts</h2>
+        <button type="button" data-close-apps autofocus>Close</button>
+      </div>
+      <label
+        >Find an app or task<input type="search" autocomplete="off"
+      /></label>
+      <p role="status" aria-live="polite"></p>
+      <ul>
+        <li data-destination>
+          <a href="https://showcase.loftwah.com/"
+            ><img
+              src="./brand/apps/linkarooie-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Linkarooie<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://guestbook.loftwah.com/"
+            ><img
+              src="./brand/apps/herethere-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Here / there<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://share.loftwah.com/"
+            ><img
+              src="./brand/apps/linkcheck-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Link Check<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ready.loftwah.com/"
+            ><img
+              src="./brand/apps/hello-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Hello World<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ai.loftwah.com/"
+            ><img
+              src="./brand/apps/carryforward-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Carry / forward<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ldraw.loftwah.com/"
+            ><img
+              src="./brand/apps/ldraw-tile-c9c2339a1296-d2e0dc4b-r2-96.webp"
+              width="40"
+              height="40"
+              alt=""
+            /><span>LDraw<small>Editable diagrams</small></span></a
+          >
+        </li>
+      </ul>
+    </dialog>
+    <script src="./brand/launcher.js" defer></script>
+    <noscript>Enable JavaScript to render cards on this device.</noscript>
+  </body>
+</html>

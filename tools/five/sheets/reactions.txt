@@ -1,0 +1,25 @@
+import {reactions} from './reactions.mjs'
+import {archiveRevisions} from './archive-revisions.mjs'
+const reactionFields={id,revision:digest,liked:z.boolean(),less:z.boolean()}
+const reviewFields={vote:z.enum(['up','down']),quality:z.number().int().min(1).max(5).nullable(),note:z.string().trim().max(1000)}
+const reviewKey={id,revision:digest}
+const reactionMethod=(write:boolean)=>defineAppMethod({
+ hidden:true,requires:[],effect:write?'write':'read',
+ description:write?'Update your private artwork reactions.':'Read your private artwork reactions.',
+ input:write?z.union([
+ z.strictObject({...reactionFields,version}),
+ z.strictObject({...reviewKey,version,action:z.literal('save'),...reviewFields}),
+ z.strictObject({...reviewKey,version,action:z.literal('remove')})
+ ]):z.union([z.strictObject({after:id.optional(),version:version.optional()}),z.strictObject({...reviewKey,action:z.literal('read')})]),
+ output:z.strictObject({...reply,item:z.strictObject(reviewFields).nullable().optional(),liked:z.boolean().optional(),version:version.optional(),items:z.array(z.strictObject(reactionFields)).max(64).optional(),after:id.optional()}),
+ handler:(input,context:any,caller)=>reactions(context.ctx.storage.sql,caller,archiveRevisions,write,input)
+})
+import {curate} from './curation.mjs'
+const artEdit={featured:z.boolean(),tags:z.array(z.string().max(48)).max(12)}
+const curationMethod=(write:boolean)=>defineAppMethod({
+ hidden:true,requires:[],effect:write?'write':'read',
+ description:write?'Update featured artwork and tags as the Team owner.':'Read Team gallery curation.',
+ input:write?z.strictObject({...reviewKey,...artEdit,previous:z.strictObject(artEdit).nullable()}):z.strictObject({after:id.optional(),version:version.optional()}),
+ output:z.strictObject({...reply,owner:z.boolean().optional(),version:version.optional(),items:z.array(z.strictObject({...reviewKey,...artEdit})).max(24).optional(),after:id.optional()}),
+ handler:(input,context:any,caller)=>curate(context.ctx.storage.sql,caller,archiveRevisions,write,input)
+})

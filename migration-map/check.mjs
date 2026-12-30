@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { staticExample, staticRules, checkStaticFile } from "./migration-map/plan.js";
+const plan = staticExample();
+const rules = staticRules(plan);
+const [a,b] = rules.trim().split("\n");
+assert.deepEqual(checkStaticFile(plan, b+"\r\n"+a), []);
+assert.match(checkStaticFile(plan, a)[0], /Missing/);
+assert.match(checkStaticFile(plan, rules.replace("301","307"))[0], /should give 301/);
+assert.throws(() => checkStaticFile(plan, rules+a), /duplicate/);
+assert.ok(checkStaticFile(plan,rules.replace("weekend-guide/","policy/")).some(x => /Another rule/.test(x)));

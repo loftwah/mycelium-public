@@ -1,0 +1,27 @@
+{
+  "name": "maestro-share",
+  "private": true,
+  "fungi": {
+    "appId": "app_0a20b0e02de92b5c7f78b",
+    "app": {
+      "displayName": "Maestro Share",
+      "icon": "fungi",
+      "capabilities": [],
+      "handlers": [],
+      "roles": []
+    },
+    "build": {
+      "kind": "bundled-html",
+      "entry": "bundle/index.html",
+      "assetBase": "./",
+      "backend": null,
+      "maxOutputBytes": 67108864,
+      "assets": {
+        "maxManifestBytes": 1048576,
+        "maxObjects": 1024,
+        "maxObjectBytes": 16777216,
+        "maxTotalBytes": 67108864
+      }
+    }
+  }
+}

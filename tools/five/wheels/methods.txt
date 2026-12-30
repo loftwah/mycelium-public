@@ -1,0 +1,9 @@
+import {memberWheel} from './member.mjs'
+const copyId=z.string().uuid()
+const copyRevision={id:copyId,revision:copyId}
+const copyText=z.string().max(48000)
+const copyOutput=z.strictObject({status:z.number(),id:copyId.optional(),revision:copyId.optional(),record:copyText.optional(),items:z.array(z.strictObject({...copyRevision,title:z.string().max(100)})).max(24).optional()})
+const copyMethod=(name:string,description:string,effect:'read'|'write',input:z.ZodType)=>defineAppMethod({
+ description,effect,input,output:copyOutput,hidden:true,requires:[],
+ handler:(data,context:any,caller)=>memberWheel(context.ctx.storage.sql,caller,name,data)
+})

@@ -1,0 +1,53 @@
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs')
+const [root,where]=process.argv.slice(2)
+const rid=JSON.parse(fs.readFileSync(root+'/share/local.log')).active
+const open=async (b,phone=false)=>{
+ const {page,f}=await require(process.env.SHARE_HOST).open({newPage:()=>b.newPage({viewport:phone?{width:390,height:844}:{width:1300,height:950},reducedMotion:'reduce',hasTouch:phone})},rid)
+ page.setDefaultTimeout(10000)
+ await f.waitForSelector('#keep-view:enabled',{state:'attached'})
+ const l=s=>f.locator(s).first(),click=s=>l(s).click()
+ const ids=()=>f.locator('[data-artwork-grid] [data-artwork-id]').evaluateAll(els=>els.map(el=>el.dataset.artworkId))
+ return {page,f,l,click,ids}
+}
+;(async()=>{
+ const a=await chromium.launch(),b=await webkit.launch()
+ try{
+ const x=await open(a)
+ await x.click('#see-archive')
+ await x.click('.gallery-shuffle')
+ await x.click('[data-density]')
+ await x.click('#next')
+ const wanted=await x.ids()
+ await x.click('#archive-view summary')
+ const [dl]=await Promise.all([x.page.waitForEvent('download'),x.click('#view-file-save')])
+ const file=fs.readFileSync(await dl.path()),v=JSON.parse(file)
+ assert.equal(v.schema,'maestro.archive-view/v1')
+ assert.deepEqual(Object.keys(v).sort(),['catalogue','compact','pages','pins','schema','scope','seed','viewFields','visible'])
+ assert.equal(v.visible.length,24)
+ assert.equal(v.pages.length,2)
+ assert.equal(v.scope,'thumb')
+ assert.deepEqual(v.pins,[])
+ console.log('PASS portable archive view, no member data or private files')
+ const y=await open(b,true)
+ await y.click('#archive-view summary')
+ const load=async data=>y.f.setInputFiles('#view-file',{name:'view.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
+ await load(v)
+ await y.f.getByText(/File opened. Your saved account/).waitFor()
+ assert.deepEqual(await y.ids(),wanted)
+ assert.equal(await y.f.evaluate(()=>window.archiveView('read')),null)
+ console.log('PASS exact Chromium page opened in WebKit without changing the account')
+ await y.page.screenshot({path:root+'/'+where+'-file.jpg'})
+ for(const broken of [{...v,visible:v.visible.slice().reverse()},{...v,catalogue:'old'},{...v,scope:'live'},{...v,seed:'invalid'}]){
+  await load(broken)
+  await y.page.waitForTimeout(200)
+  assert.match(await y.l('#archive-view output').innerText(),/unchanged/)
+  assert.deepEqual(await y.ids(),wanted)
+ }
+ console.log('PASS wrong page, archive, scope and seed refused without losing the current page')
+ await y.click('#back')
+ assert.notDeepEqual(await y.ids(),wanted)
+ await y.click('#next')
+ assert.deepEqual(await y.ids(),wanted)
+ console.log('PASS restored navigation reproduces the page')
+ }finally{await a.close();await b.close()}
+})()

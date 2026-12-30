@@ -1,0 +1,1 @@
+{"private":true,"name":"five-legacy","dependencies":{"@fungi.computer/agar":"0.12.0","@fungi.computer/oyster":"0.25.0","esbuild":"0.28.2","jsqr":"1.4.0","zod":"4.4.3"}}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Top Nine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8ebf0;color:#171426;font:16px/1.4 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.055em;margin:0}p{margin:7px 0 12px}
+section{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:start}
+label{font-weight:620;display:block;min-width:0}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #838497;min-height:44px;min-width:0;padding:8px;border-radius:4px}
+input,textarea{width:100%}
+button{font-weight:620;cursor:pointer;min-width:44px}
+button:disabled{background:#e8ebf0;color:#575463}
+button:hover:not(:disabled){outline:2px solid #4e33bd}
+:focus-visible{outline:3px solid #7138db;outline-offset:2px}
+.row{display:grid;align-items:center;gap:6px;grid-template-columns:23px minmax(0,1fr) 44px 44px;margin:6px 0}
+.row label{font:700 15px ui-monospace,monospace}.row button{font-size:20px;padding:4px}
+.editor,.proof{min-width:0}.proof{position:sticky;top:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.actions button{flex:1 0 auto}
+#png{background:#4728b3;color:white;border-color:#4728b3}
+#poster{display:block;width:100%;height:auto}
+#msg{color:#8d250e;font-weight:650}
+summary{font-weight:bold;padding:12px 0;cursor:pointer;min-height:46px}
+#load{padding:0;font-size:.94rem;border:none;background:none}
+#load::file-selector-button{min-height:44px;font:inherit;background:white;border:1px solid #838497}
+#manual{max-width:100%}
+#link{display:inline-block;padding:12px;color:#321397}
+#link[hidden]{display:none}
+@media(max-width:760px){section{display:block}.proof{position:static}.editor{margin-top:14px}#poster{max-width:420px;margin:auto}}
+
+/* WebKit's native popup can ignore min-height. Keep the native menu and draw its cue. */
+@media (forced-colors: none) {
+  body select {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 46px !important;
+    padding-inline-end: 32px !important;
+    background-image: linear-gradient(45deg, transparent 49%, currentColor 51%), linear-gradient(135deg, currentColor 49%, transparent 51%) !important;
+    background-size: 6px 6px !important;
+    background-position: right 16px center, right 10px center !important;
+    background-repeat: no-repeat !important;
+  }
+}
+#templates button:first-child{background:#ffa991;color:#361423}
+#templates button:last-child{background:#6beac0;color:#012d34}
+.row button:enabled:active{background:#201448;color:#fff}
+h1{letter-spacing:-.04em}
+</style>
+<main>
+<h1>Your Top Nine</h1>
+<p>Rank nine favourites. Pick a print colour and save your poster before you close this tab.</p>
+<section aria-label="Poster workshop">
+<div class="editor">
+<label>Collection title<input id="title" maxlength="48" autocomplete="off"></label>
+<div class="actions"><button id="swap">Swap 1 and 9</button><button id="undo" disabled>Undo</button><button id="reset">Example</button></div>
+<details><summary>Start from a template</summary>
+<p>Replace the title and nine places. Undo brings your board back.</p>
+<div class="actions" id="templates"></div></details>
+<details><summary>Paste nine favourites</summary>
+<label>One per line<textarea id="paste" rows="9" maxlength="1024"></textarea></label>
+<button id="apply-list">Use list</button></details>
+<div id="fields"></div>
+<label>Print colour <select id="ink"><option>Ink</option><option>Flame</option><option>Tide</option></select></label>
+<p role="alert" id="msg"></p>
+<div class="actions"><button id="view">View poster</button><button id="json">Save board</button></div>
+<label>Open a board<input type="file" id="load" accept=".json,application/json"></label></div>
+<div class="proof">
+<canvas id="poster" role="img" aria-label="Ranked poster" width="1800" height="2100" tabindex="-1"></canvas>
+<div class="actions"><button id="png">Save PNG</button><button id="edit">Edit list</button></div>
+<p role="status" id="status"></p>
+<details id="fallback"><summary>Copy or save by hand</summary>
+<p id="picture-help" role="status"></p><p>Copy the board text into a JSON file to edit again.</p>
+<img id="manual" alt="Poster preview" hidden>
+<label>Editable board<textarea id="board" rows="5" readonly></textarea></label></details>
+<label>Image description<textarea id="alt" rows="4" readonly></textarea></label>
+</div></section></main>
+<script type="module" src="./src/nine.mjs"></script></html>

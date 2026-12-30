@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "id": "migration-map",
+  "name": "Migration Map",
+  "version": "1.0.0",
+  "description": "Check old links, resolve missing destinations and export a private redirect plan in your browser.",
+  "runtime": "static-assets",
+  "dataVersion": 1,
+  "entry": "index.html",
+  "repository": "https://github.com/loftwah/app-composer-migration-map",
+  "routes": ["/migration-map"],
+  "configuration": {},
+  "capabilities": [],
+  "deviceSupport": {
+    "version": 1,
+    "target": "both",
+    "activities": {}
+  }
+}

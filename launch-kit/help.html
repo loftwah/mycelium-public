@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Launch Kit help</title
+  ><link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./brand/launcher.css" />
+  <link
+    rel="canonical"
+    href="https://composer-launch-kit.loftwah.workers.dev/help"
+  />
+  <script type="module" src="./modules/help-theme.js"></script>
+  <link rel="icon" href="./brand/night-signal-icon-32.png" type="image/png" />
+  <body>
+    <header>
+      <a class="wordmark" href="./">
+        <img
+          src="./brand/apps/launch-kit-20261023-32.png"
+          width="32"
+          height="32"
+          alt=""
+        />
+        <span>Launch Kit<small>by App Composer</small></span>
+      </a>
+      <nav class="app-tools" aria-label="App controls">
+        <button
+          id="solid-controls"
+          class="secondary"
+          type="button"
+          aria-label="Solid controls"
+          aria-pressed="false"
+          hidden
+        >
+          <span class="material-check" aria-hidden="true"></span>Solid
+        </button>
+        <button
+          id="theme"
+          class="secondary"
+          aria-label="Dark theme"
+          aria-pressed="true"
+          title="Change theme"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main id="help">
+      <div class="intro">
+        <h1>Your artwork, on your device.</h1>
+      </div>
+      <p>
+        Choose a PNG, JPEG or still WebP up to 10 MiB, 16 megapixels and 8192
+        pixels per side. Files are checked by format bytes and native decoding;
+        extensions are not trusted. SVG, animated WebP and ICO are outside this
+        version.
+      </p>
+      <h2>Make the small version work</h2>
+      <p>
+        Inspect the 16px preview at its actual size. A busy drawing can become
+        unreadable. Try fill and crop, adjust the focus, reduce breathing room
+        or choose simpler artwork. Warnings are guidance, not an aesthetic
+        score.
+      </p>
+      <h2>Adaptive icons</h2>
+      <p>
+        Maskable outputs always use a solid background and separately contain
+        the whole artwork inside the central safe circle. Phone touch icons also
+        use a solid background. Ordinary icons can preserve transparency.
+      </p>
+      <section class="edge-study" aria-labelledby="edge-study-title">
+        <div class="edge-study-copy">
+          <h2 id="edge-study-title">The edge takes a bite</h2>
+          <p>
+            A short illustration about keeping an icon's subject clear of the
+            edge. This is a creative study, not a safe-area diagram or an icon
+            exported from Launch Kit. Use the editor's safe-circle preview to
+            inspect your actual output.
+          </p>
+          
+          <p>
+            <a href="https://media.loftwah.com/p/5ycQgw8F4AhOj_oB"
+              >View the Studio publication</a
+            >
+            ·
+            <a href="https://woodhouse.loftwah.com/api/v1/assets/new-119"
+              >Original artwork record</a
+            >
+          </p>
+        </div>
+        <figure class="edge-study-media">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="/media/edge-illustration-v1.png"
+            aria-label="The edge takes a bite, a motion illustration about maskable-icon composition"
+          >
+            <source src="./media/edge-motion-v1.mp4" type="video/mp4" />
+            <a href="./media/edge-motion-v1.mp4">Download the motion study</a>
+          </video>
+          <figcaption>5-second motion study · Media Studio</figcaption>
+        </figure>
+      </section>
+      <h2>Keep and reuse your work</h2>
+      <p>
+        The ZIP contains nine PNGs, a web manifest, HTML markup, launch-kit.json
+        and instructions. Original source bytes are excluded. Choose
+        <strong>Open a saved kit</strong> to compare this ZIP or an icons-only
+        ZIP with the editor. You can recover an individual PNG without its
+        source. To edit the kit, select the original artwork if it isn’t already
+        loaded.
+      </p>
+      <p>
+        Changed PNGs appear first. The updates ZIP contains the editor’s version
+        of each changed PNG. It leaves out the settings, manifest and HTML. Use
+        a complete package for Composer. Two browsers can encode the same
+        picture differently, so check the previews before replacing files.
+      </p>
+      <h2>Privacy</h2>
+      <p>
+        Image decoding, rendering, hashes and ZIP packaging run locally. No
+        upload endpoint, analytics or remote codec is used. The sample and fonts
+        are same-origin static assets. Theme preference alone is saved locally.
+        Your source image, filename, EXIF and text are not added to URLs or
+        network requests. Ordinary hosting access logs still apply to page
+        requests. Composer adoption requires an explicit local file selection
+        and review.
+      </p>
+      <h2>Accessibility</h2>
+      <p>
+        File selection works with keyboard and touch. Every range control has a
+        label and supports arrow keys. Tab reaches all controls; focus stays
+        visible in both themes. Reduced motion is respected. Layout reflows on
+        phones and when zoomed. Physical iOS, screen-reader and native sharing
+        acceptance remain separate from browser automation.
+      </p>
+      <section class="brand-assets" aria-labelledby="brand-assets-title">
+        <h2 id="brand-assets-title">Brand assets</h2>
+        <p>
+          The current same-origin files used by Launch Kit. The 32px favicon and
+          180px touch icon are the canonical Night Signal sample assets; the
+          1200×630 cover is the image shared for this standalone app.
+        </p>
+        <figure>
+          <img
+            src="./brand/launch-kit-social-20261118.png"
+            width="1200"
+            height="630"
+            alt="Launch Kit beside its purple radio and moth artwork."
+          />
+          <figcaption>
+            The app cover, exported from the pinned radio and moth mark. Night
+            Signal remains a fictional sample.
+          </figcaption>
+        </figure>
+        <ul>
+          <li>
+            <a href="./brand/night-signal-icon-32.png" download
+              >Download the 32px favicon PNG</a
+            >
+          </li>
+          <li>
+            <a href="./brand/night-signal-icon-180.png" download
+              >Download the 180px touch icon PNG</a
+            >
+          </li>
+          <li>
+            <a href="./brand/launch-kit-social-20261118.png" download
+              >Download the 1200×630 app cover PNG</a
+            >
+          </li>
+        </ul>
+      </section>
+      <h2>Installation and sharing</h2>
+      <p>
+        Review manifest name, paths, scope and start URL against your app.
+        Replace the social image placeholder in head.html with the actual
+        absolute HTTPS image URL. These files do not certify installation or
+        native social-platform rendering. Use Link Check to inspect what your
+        public app actually serves.
+      </p>
+      <p>
+        <a href="./">Return to the editor</a> ·
+        <a href="https://github.com/loftwah/app-composer-launch-kit"
+          >Source and issue reporting</a
+        >
+        · <a href="./manifest.json">App contract</a>
+      </p>
+      <section>
+        <h2>One profile card, made locally</h2>
+        <p>
+          <a href="./profile.html">Open the focused profile editor</a> for
+          text-only, portrait, banner or combined designs. Compare all five
+          treatments with your own words and artwork. Save a comparison sheet or
+          download a ZIP under any card without changing the editor. Inspect the
+          PNG at full or feed size. Card ZIPs and recipes leave the originals on
+          your device.
+        </p>
+        <p>
+          To edit elsewhere, choose a treatment, then open
+          <strong>Take the artwork to another device</strong> below the preview.
+          Check which originals it needs and confirm before saving a private
+          project. Transfer the ZIP yourself and use
+          <strong>Open saved card</strong> on the other device. Keep this
+          unencrypted file private. For the finished image alone, open the
+          enclosed profile-card.zip. Downloading never publishes your card.
+        </p>
+        <p>
+          After dependencies are installed, the repository command
+          <code
+            >pnpm render public/examples/river-typography.json
+            output/river</code
+          >
+          uses the same renderer with external networking blocked. A local
+          server loads all assets and the bundled font; hosted initial loading
+          requires a connection.
+          <a
+            href="https://github.com/loftwah/app-composer-launch-kit/blob/main/docs/profile-cards.md"
+            >Read the exact contract and command</a
+          >.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

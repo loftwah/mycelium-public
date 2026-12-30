@@ -1,0 +1,27 @@
+{
+  "name": "maestro-paperwork",
+  "private": true,
+  "fungi": {
+    "appId": "app_f47ec7b07cdf68116c1c6",
+    "app": {
+      "displayName": "Paperwork",
+      "icon": "fungi",
+      "capabilities": [],
+      "handlers": [],
+      "roles": []
+    },
+    "build": {
+      "kind": "bundled-html",
+      "entry": "bundle/index.html",
+      "assetBase": "./",
+      "backend": null,
+      "maxOutputBytes": 67108864,
+      "assets": {
+        "maxManifestBytes": 1048576,
+        "maxObjects": 1024,
+        "maxObjectBytes": 16777216,
+        "maxTotalBytes": 67108864
+      }
+    }
+  }
+}

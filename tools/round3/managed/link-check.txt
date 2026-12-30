@@ -1,0 +1,11 @@
+Link Check · 2026-12-29T10:14:20.158Z
+Untrusted metadata. No network requests. Images and platform rendering unverified.
+Browser tab — Night Swim
+Open Graph — Night Swim · Friday
+Image address — https://pool.example/swim.jpg
+Description — Bring a towel. Meet at the pool at seven.
+X title — Night Swim · Friday
+X image — https://pool.example/swim.jpg
+No markup warnings
+Changed fields · image address.
+Warnings since the first check · 2 removed, 0 new.

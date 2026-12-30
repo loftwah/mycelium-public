@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Dock Drop · Maestro</title>
+    <meta
+      name="description"
+      content="Stack freight at sunset or catch ice in the polar night. A one-tap harbour game you can remix."
+    />
+    <meta property="og:title" content="Dock Drop · Maestro" />
+    <meta
+      property="og:description"
+      content="How high can you stack cargo before it hits the water?"
+    />
+    <meta
+      property="og:image"
+      content="https://composer-dock-drop.loftwah.workers.dev/cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <link rel="manifest" href="./game.webmanifest" />
+    <link rel="stylesheet" href="./game.css" />
+    <link rel="stylesheet" href="./brand/launcher.css" />
+  <script type="module" src="./oyster-frame.js"></script></head>
+  <body>
+    <main>
+      <header>
+        <a
+          href="https://composer.loftwah.com/games"
+          aria-label="Back to Maestro games"
+          ><svg viewBox="0 0 40 40" width="34" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#ffd343" />
+            <path d="M8 29V14L15 20L20 10L25 20L32 14V29Z" fill="#182148" />
+          </svg>
+          Maestro</a
+        >
+        <button id="audio">Sound off</button
+        ><button id="pause" hidden disabled>Pause</button>
+        
+      <button id="apps" type="button">Save route</button></header>
+      <section id="field" aria-label="Harbour">
+        <canvas
+          aria-label="Align the moving load with the top of the stack. Use Drop or press Space."
+        ></canvas>
+        <div id="hud" hidden>
+          <span id="metric"></span><b id="count"></b><span id="other"></span><span id="cue" hidden></span>
+        </div>
+        <div id="home">
+          <h1></h1>
+          <p id="intro"></p>
+        </div>
+        <div id="announce" role="status"></div>
+        <div id="dock">
+          <div id="routes">
+            <button id="sunset">Sunset port</button
+            ><button id="polar">Polar night</button>
+          </div>
+          <button id="drop" class="main">Start stacking</button>
+          <div id="under">
+            <button id="remix">Remix</button><button id="best" aria-haspopup="dialog"></button
+            ><button id="help">How to play</button>
+          </div>
+        </div>
+      </section>
+      <dialog id="panel">
+        <h2></h2>
+        <p id="summary"></p>
+        <button id="resume" class="main">Resume</button>
+        <div id="share">
+          <button id="card">Save result PNG</button
+          ><button id="copy">Copy challenge</button>
+        </div>
+        <button id="review" aria-haspopup="dialog" hidden>Review drops</button>
+        <p id="feedback" role="status"></p>
+        <button id="menu">Change route</button>
+      </dialog>
+      <dialog id="runs" aria-labelledby="run-title">
+        <div class="review-head"><h2 id="run-title">Replay</h2><button id="close-runs" autofocus>Close</button></div>
+        <div class="run-row">
+          <button id="last-run">Last run</button>
+          <button id="best-run">Session best</button>
+          <button id="open-run">Open replay</button>
+          <input type="file" id="run-file" accept=".json" hidden>
+        </div>
+        <p id="no-run">Finish a round to review your drops, or open a saved replay.</p>
+        <div id="review-body" hidden>
+          <h3 id="run-name"></h3>
+          <p id="run-score"></p>
+          <canvas id="run-view" width="780" height="400" aria-label="Load at release above the landing zone"></canvas>
+          <div class="run-row" id="step-row">
+            <button id="prev-step" aria-label="Previous drop">←</button>
+            <input type="range" id="step" aria-label="Review each drop" min="0" max="1" step="1">
+            <button id="next-step" aria-label="Next drop">→</button>
+          </div>
+          <div aria-live="polite"><div id="drop-index"></div><strong id="drop-cue"></strong></div>
+          <button class="main" id="play-run">Play this route</button>
+          <button id="save-run">Save replay</button>
+        </div>
+        <p role="status" id="review-message"></p>
+        <small>Save before closing. A replay includes your route, credit and drop times. Opening one never awards a score.</small>
+      </dialog>
+      <dialog id="guide">
+        <h2>How to play</h2>
+        <p>
+          Tap the harbour or press Space when the load lines up with the one
+          below. Anything hanging over the edge falls away. Miss the stack and
+          the run ends.
+        </p>
+        <p id="rule"></p>
+        <p>
+          Each landing earns 10 points. A perfect fit earns 25, with another 5
+          per consecutive perfect fit up to 70. Press P to pause. Open Runs to review each drop. Your best groups routes by speed, repair rule and scoring mode. It can reset when you close the app. Save your replay first. A replay holds up to 4096 drops.
+        </p>
+        <p>
+          Practise at half speed with a cue for the perfect landing. Practice
+          scores never change your best.
+        </p>
+        <a href="https://github.com/loftwah/app-composer-dock-drop"
+          >View the source</a
+        ><button id="practice" class="main">Practise at half speed</button>
+          <button id="dismiss">Got it</button>
+      </dialog>
+      <dialog id="editor">
+        <form>
+          <h2>Remix this route</h2>
+          <label>Game title<input name="title" maxlength="24" required /></label
+          ><label
+            >Instructions<textarea
+              name="intro"
+              maxlength="120"
+              required
+            ></textarea>
+          </label>
+          <div id="choices"></div>
+          <label
+            >Result credit<input name="credit" maxlength="28" required
+          /></label>
+          <p>
+            Your changes stay on this device. Challenge links include your route
+            settings. Leave out private details.
+          </p>
+          <p id="error" role="alert"></p>
+          <button class="main">Play this remix</button>
+          <button type="button" id="export">Save route</button
+          ><button type="button" id="import">Load file</button
+          ><input hidden type="file" id="file" accept=".json" />
+          <button type="button" id="cancel">Cancel</button>
+        </form>
+      </dialog>
+    </main>
+    <dialog id="app-navigation" aria-labelledby="app-navigation-title" data-composer-home="https://composer.loftwah.com/">
+      <div class="dialog-heading">
+        <h2 id="app-navigation-title">Apps and shortcuts</h2>
+        <button type="button" data-close-apps autofocus>Close</button>
+      </div>
+      <label>Find an app or task
+        <input type="search" placeholder="Search by name or task" autocomplete="off" />
+      </label>
+      <div class="launcher-feedback">
+        <div class="launcher-filters" role="group" aria-label="Filter results">
+          <button type="button" data-scope="all">All</button>
+          <button type="button" data-scope="apps">Apps</button>
+        </div>
+        <p role="status" aria-live="polite"></p>
+        <button type="button" data-reset-search hidden>Clear search</button>
+      </div>
+      <ul></ul>
+    </dialog>
+    <script type="module" src="./game.js"></script>
+    
+  </body>
+</html>

@@ -1,0 +1,136 @@
+diff --git a/src/pages/api/share-artwork-download.ts b/src/pages/api/share-artwork-download.ts
+index 1946d09..de9d0a2 100644
+--- a/src/pages/api/share-artwork-download.ts
++++ b/src/pages/api/share-artwork-download.ts
+@@ -5,6 +5,10 @@ import {
+   publicShareArtwork,
+ } from "../../lib/share-catalogue-asset.ts";
+
++import { artworkPostText } from "../../lib/share-artwork-post.ts";
++import { buildArtworkPackage, readArtworkPackageBytes, sha256Hex } from "../../lib/share-artwork-package.ts";
++import { publicPageCanonical } from "../../lib/public-pages.mjs";
++
+ const maxBytes = 32 * 1024 * 1024;
+ const mimeTypes: Record<string, string> = {
+   jpeg: "image/jpeg",
+@@ -70,7 +74,10 @@ const handle: APIRoute = async ({ url }) => {
+   const id = url.searchParams.get("id") ?? "";
+   const index = url.searchParams.get("file") ?? "";
+   const revision = url.searchParams.get("revision") ?? "";
+-  if ((index !== "preview" && !/^\d{1,2}$/.test(index)) || !/^[a-f0-9]{64}$/.test(revision))
++  const kit = index === "kit";
++  if (kit && ["id", "file", "revision"].some((name) => url.searchParams.getAll(name).length !== 1))
++    return fail(400, "Choose one artwork and revision.", "invalid-request");
++  if ((!kit && index !== "preview" && !/^\d{1,2}$/.test(index)) || !/^[a-f0-9]{64}$/.test(revision))
+     return fail(400, "Choose a file from the artwork page.", "invalid-request");
+
+   const result = await publicShareArtwork(id);
+@@ -81,7 +88,7 @@ const handle: APIRoute = async ({ url }) => {
+
+   const file = index === "preview"
+     ? { url: result.artwork.previewUrl }
+-    : artworkFiles(result.artwork)[Number(index)];
++    : artworkFiles(result.artwork)[kit ? 0 : Number(index)];
+   if (!file || (await artworkRevision(result.artwork)) !== revision)
+     return fail(
+       409,
+@@ -117,7 +124,7 @@ const handle: APIRoute = async ({ url }) => {
+       upstream.headers.get("content-type")?.split(";")[0] !== mime ||
+       !Number.isSafeInteger(length) ||
+       length < 1 ||
+-      length > maxBytes
++      length > (kit ? 7 * 1024 * 1024 : maxBytes)
+     ) {
+       await upstream.body?.cancel().catch(() => {});
+       return fail(
+@@ -127,6 +134,33 @@ const handle: APIRoute = async ({ url }) => {
+       );
+     }
+
++    if (kit) {
++      const artwork = result.artwork;
++      let bytes: Uint8Array;
++      try {
++        bytes = await readArtworkPackageBytes(upstream);
++      } catch (error) {
++        if (signal.aborted || (error instanceof DOMException && error.name === "TimeoutError")) throw error;
++        return fail(502, "The original could not be read. Retry the download.", "file-rejected");
++      }
++      if (bytes.length !== length || (artwork.original?.sha256 && await sha256Hex(bytes) !== artwork.original.sha256))
++        return fail(502, "The original does not match the catalogue.", "file-rejected");
++      const canonical = publicPageCanonical("/share/artwork/" + artwork.assetId).href;
++      const packed = await buildArtworkPackage({
++        assetId: artwork.assetId, revision, title: artwork.title, credit: artwork.credit,
++        sourceUrl: artwork.sourceUrl ?? null, canonical, extension, bytes, alt: artwork.alt,
++        postTextFile: artworkPostText(artwork, canonical) + "\n\nImage alt text\n\n" + artwork.alt,
++      });
++      return new Response(new Uint8Array(packed.archive), {
++        headers: {
++          "Cache-Control": "no-store",
++          "Content-Type": "application/zip",
++          "Content-Disposition": `attachment; filename="${packed.name}"`,
++          "X-Content-Type-Options": "nosniff",
++        },
++      });
++    }
++
+     let received = 0;
+     const body = upstream.body.pipeThrough(
+       new TransformStream<Uint8Array, Uint8Array>({
+diff --git a/tests/share-artwork-download-cors.test.mjs b/tests/share-artwork-download-cors.test.mjs
+index 015bc57..9b78698 100644
+--- a/tests/share-artwork-download-cors.test.mjs
++++ b/tests/share-artwork-download-cors.test.mjs
+@@ -343,3 +343,52 @@ test("failure logging carries only stage, reference and integer status", async (
+     assert.ok(!line.includes(leak), `log omits ${leak}`);
+   }
+ });
++
++test("post kit uses only the requested public revision and never widens Studio access", async () => {
++  const { unzip } = await import("../lib/launch-kit/archive.mjs");
++  const revision = await currentRevision();
++  const response = await call(revision, STUDIO_ORIGIN, stubFetch, "kit");
++  assert.equal(response.status, 200);
++  assert.equal(response.headers.get("access-control-allow-origin"), null);
++  assert.equal(response.headers.get("cache-control"), "no-store");
++  assert.equal(response.headers.get("content-type"), "application/zip");
++  assert.equal(response.headers.get("content-disposition"), 'attachment; filename="' + ASSET_ID + '-post-package.zip"');
++  const files = unzip(new Uint8Array(await response.arrayBuffer()));
++  const meta = JSON.parse(new TextDecoder().decode(files.get("provenance.json")));
++  assert.equal(files.size, 3);
++  assert.deepEqual(files.get(meta.artworkFile), PNG);
++  assert.equal(meta.revision, revision);
++  assert.equal(meta.canonical, "https://composer.loftwah.com/share/artwork/" + ASSET_ID);
++  assert.ok(new TextDecoder().decode(files.get("post-text.txt")).endsWith("Image alt text\n\n" + asset.alt));
++});
++
++test("withdrawal, stale revision and catalogue failure stop before fetching bytes", async () => {
++  const revision = await currentRevision();
++  for (const [status, expected] of [[404, 404], [503, 503], [200, 409]]) {
++    let calls = 0;
++    const response = await call(status === 200 ? "b".repeat(64) : revision, null, (url) => {
++      calls++;
++      return status === 200 ? stubFetch(url) : catalogueResponse(status);
++    }, "kit");
++    assert.equal(response.status, expected);
++    assert.equal(calls, 1);
++    assert.equal(response.headers.get("content-disposition"), null);
++  }
++});
++
++test("post kit rejects incomplete and oversized images, redirects and timeouts", async () => {
++  const revision = await currentRevision();
++  for (const [kind, expected] of [["short", 502], ["large", 502], ["redirect", 502], ["timeout", 504]]) {
++    const response = await call(revision, null, (url) => {
++      if (String(url) !== ORIGINAL) return stubFetch(url);
++      if (kind === "timeout") throw new DOMException("Timeout", "TimeoutError");
++      if (kind === "redirect") return Response.redirect(PREVIEW);
++      return new Response(PNG, {headers: {
++        "content-length": String(kind === "large" ? 7 * 1024 * 1024 + 1 : PNG.length + 1),
++        "content-type": "image/png",
++      }});
++    }, "kit");
++    assert.equal(response.status, expected);
++    assert.equal(response.headers.get("content-disposition"), null);
++  }
++});

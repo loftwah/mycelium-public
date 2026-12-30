@@ -1,0 +1,8 @@
+{
+  "name": "mycelium-checks",
+  "private": true,
+  "description": "Offline source checks for the private App collection",
+  "devDependencies": {
+    "htmlparser2": "12.0.0"
+  }
+}

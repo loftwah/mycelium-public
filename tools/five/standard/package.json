@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@fungi.computer/oyster": "0.105.0",
+    "create-fungi-app": "0.0.451",
+    "pnpm": "11.24.0"
+  },
+  "name": "mycelium-standard-build",
+  "private": true
+}

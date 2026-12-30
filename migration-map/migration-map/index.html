@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Migration Map · Check links before moving a site</title>
+    <meta
+      name="description"
+      content="Compare old and new addresses, catch redirect loops and download a private route plan or Cloudflare Bulk CSV or Workers static rules in your browser."
+    />
+    <link rel="stylesheet" href="./migration-map/map.css" />
+    <script type="module" src="./migration-map/editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong class="map-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="36" height="36" aria-hidden="true">
+  <rect fill="#07544c" width="44" height="44" rx="11"/>
+  <path d="M11 30V18a6 6 0 0 1 12 0v7a5 5 0 0 0 10 0V12m-5 5 5-5 5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="32" r="4.5" fill="#ffd098"/>
+</svg>Migration Map</strong
+      ><a target="_blank" rel="noreferrer" href="/migration-example">WordPress migration guide</a>
+    </header>
+    <main>
+      <h1>Where will old links go?</h1>
+      <p>
+        Keep addresses that work. For each move, check where the reader will
+        land. Files stay in this tab. Download a plan before leaving to save
+        your edits.
+      </p>
+      <noscript
+        >This local editor needs JavaScript. No file is sent to a
+        server.</noscript
+      >
+      <div class="ribbon">
+        <span id="origin">Fictional sample · Macedon Weekender</span
+        ><button id="sample">Reload sample</button>
+      </div>
+      <div id="reviewTrack" hidden>
+        <label for="checkedRows" id="reviewProgress"></label>
+        <progress id="checkedRows"></progress>
+        <button id="continueReview" type="button"></button>
+      </div>
+      <details id="exercises">
+        <summary>Try two Weekender migrations</summary>
+        <p>
+          The fictional WordPress publisher kept seven public addresses. After
+          WordPress stopped, seven pages returned 200, four nonpublic records
+          returned 404 and three media files remained available. The sample uses
+          the original public paths with an example host. It contains no private
+          records.
+        </p>
+        <button id="sourceOff">Inspect seven kept addresses</button>
+        <p>
+          In a separate static exercise, two old links move. On 28 December
+          2026, a check of HTTPS links on release <code>093226cd</code> found
+          one redirect per link, then the correct English page. Try the saved
+          observations against this exact plan.
+        </p>
+        <div class="buttons">
+          <button id="staticExample">Open two static moves</button>
+          <a
+            href="https://app-composer-migration-map.loftwah.workers.dev/weekender-demo/"
+            target="_blank"
+            rel="noreferrer"
+            >Follow the public examples</a
+          >
+        </div>
+      </details>
+      <details id="import">
+        <summary>Open a plan or import CSV or WordPress XML</summary>
+        <p>
+          Use paths starting with / or full HTTP or HTTPS addresses. A
+          two-column CSV starts with <code>from,to</code>. Those entries need
+          review. For a complete inventory, use this header in order.
+        </p>
+        <code>from,to,action,status,query,reason,evidence,locale</code>
+        <p>
+          Choose review, keep, move, 404, 410 or exclude. Enter 301, 308, 302 or
+          307 and drop or preserve. Quote commas. Use a short source note such
+          as “old sitemap”. Do not include passwords or private links.
+        </p>
+        <label
+          >Paste CSV<textarea
+            id="paste"
+            rows="4"
+            placeholder="from,to&#10;/guide/,/weekend-guide/"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+        </label>
+        <p>
+          WordPress imports include published posts and pages without passwords.
+          To include another type, confirm its links are public and enter its
+          key before choosing the file.
+        </p>
+        <label
+          >Public custom types for this import (optional)
+          <input
+            id="types"
+            maxlength="200"
+            placeholder="event, product"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <label
+          >Public HTTPS site for a local WordPress export (optional)
+          <input
+            id="wxrHost"
+            placeholder="https://weekender.example"
+            maxlength="512"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <p>
+          Use only when all exported links share one origin. This changes the
+          host and scheme while preserving the supplied paths and the original
+          links. Confirm the public address before importing.
+        </p>
+        <div class="buttons">
+          <button id="load">Review pasted CSV</button
+          ><label class="file"
+            >Choose or drop a file<input
+              type="file"
+              id="file"
+              accept=".csv,.json,.xml,.wxr"
+          /></label>
+        </div>
+        <p>
+          Up to 200 entries. CSV up to 512 KiB, JSON or WordPress WXR up to 2
+          MiB. A new inventory replaces the current list after confirmation. WXR
+          1.2 needs explicit links on the same site. The limit counts all items,
+          including drafts and attachments. Check missing pages, media, SEO
+          settings and redirect rules separately.
+        </p>
+        <button id="cancel" hidden>Cancel import</button>
+      </details>
+      <label
+        >Where will the redirects run?
+        <select id="execution">
+          <option value="bulk">Cloudflare Bulk Redirects · CSV</option>
+          <option value="static">Workers static assets · _redirects</option>
+        </select>
+      </label>
+      <p id="staticHelp" hidden>
+        Use one HTTPS host and literal paths served by static assets. For each
+        destination set a fixed public label such as
+        <code>/new/?via=archive</code> so incoming queries cannot pass through.
+        Use 1–32 lowercase letters, digits or hyphens after <code>?via=</code>.
+        The file uses full HTTPS destinations so an HTTP request can move
+        directly to HTTPS. A Worker or earlier rule can answer first.
+        <a
+          href="https://developers.cloudflare.com/workers/static-assets/redirects/"
+          target="_blank"
+          rel="noreferrer"
+          >Check Workers limits</a
+        >.
+      </p>
+      <div id="notice" role="status"></div>
+      <div class="sites">
+        <label
+          >Old site<input
+            id="oldSite"
+            maxlength="512"
+            spellcheck="false"
+            autocomplete="off"
+        /></label>
+        <label
+          >New site<input
+            id="newSite"
+            maxlength="512"
+            spellcheck="false"
+            autocomplete="off"
+        /></label>
+      </div>
+      <details id="compare">
+        <summary>Compare destinations or an earlier plan</summary>
+        <p>
+          Use a public address list from the new site. Keep the final slash and
+          use full HTTPS addresses without queries or fragments. Leave the
+          language blank if unknown. Choose page, asset, redirect, protected or
+          error.
+        </p>
+        <label
+          >Destination CSV<textarea
+            id="addresses"
+            rows="4"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="url,locale,kind&#10;https://weekender.example/about/,en,page"
+          ></textarea>
+        </label>
+        <div class="buttons">
+          <button id="apply">Compare pasted destinations</button>
+          <button id="try">Try sample destinations</button>
+          <label class="file"
+            >Destination CSV · up to 512 KiB<input
+              id="destinationFile"
+              type="file"
+              accept=".csv"
+          /></label>
+        </div>
+        <p>
+          Up to 200 addresses. The list travels with your private plan. Missing
+          pages, language mismatches and collisions block the redirect file.
+          This checks your list without visiting the site.
+        </p>
+        <button id="keepMatches" disabled>Keep exact matches</button>
+        <button id="removeInventory" disabled>Remove destinations</button>
+        <details id="unused" hidden>
+          <summary>Destinations without a match</summary>
+          <ul id="unusedList"></ul>
+        </details>
+        <h2>Review an earlier plan</h2>
+        <p>
+          Compare exact source addresses, even after reordering. Review a
+          decision before copying it. Only decisions you copy become part of
+          this plan. The private report includes comparison details.
+        </p>
+        <label
+          >Earlier Migration Map JSON · up to 2 MiB<input
+            id="earlierFile"
+            type="file"
+            accept=".json"
+        /></label>
+        <button id="removePrevious" disabled>Forget earlier plan</button>
+        <details id="removed" hidden>
+          <summary>Missing from the current plan</summary>
+          <ul id="removedList"></ul>
+        </details>
+        <button id="cancelCompare" hidden>Cancel comparison</button>
+        <p id="comparisonNotice" role="status"></p>
+      </details>
+      <div id="summary" hidden>
+        <p id="matches"></p>
+        <p id="changes"></p>
+      </div>
+      <div class="overview">
+        <h2 id="counts" aria-live="polite"></h2>
+        <div class="buttons">
+          <button id="nextBlocked" disabled>Next blocked entry</button>
+          <button id="add">Add address</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="inventory" aria-label="Route inventory">
+          <label
+            >Show<select id="filter">
+              <option value="all">All entries</option>
+              <option value="destinations">Destination issues</option>
+              <option value="changes">New or changed entries</option>
+              <option value="errors">Blocked</option>
+              <option value="warnings">Review warnings</option>
+              <option value="moves">Moves</option>
+              <option value="outside">Excluded</option>
+            </select></label
+          >
+          <div id="list"></div>
+        </section>
+        <section class="editor" aria-labelledby="rowTitle">
+          <div class="buttons">
+            <h2 id="rowTitle">Edit address</h2>
+            <button id="up">Move up</button><button id="down">Move down</button>
+          </div>
+          <div id="previous" hidden>
+            <strong id="earlierStatus"></strong>
+            <p id="earlierDecision"></p>
+            <button id="adopt">Copy earlier decision</button>
+          </div>
+          <label
+            >Old address<input
+              id="from"
+              maxlength="2048"
+              spellcheck="false"
+              autocomplete="off"
+          /></label>
+          <label
+            >Decision<select id="action">
+              <option value="review">Needs review</option>
+              <option value="keep">Keep this address</option>
+              <option value="move">Redirect to a new page</option>
+              <option value="404">Retire · 404 Not found</option>
+              <option value="410">Retire · 410 Gone</option>
+              <option value="exclude">Exclude with a reason</option>
+            </select></label
+          >
+          <label
+            >Destination<input
+              id="to"
+              maxlength="2048"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="/about/editorial-policy/"
+          /></label>
+          <label id="choose" hidden
+            >Choose a supplied destination<select id="pick"></select
+          ></label>
+          <div class="pair">
+            <label
+              >HTTP response<select id="status">
+                <option value="301">301 · Permanent</option>
+                <option value="308">308 · Permanent</option>
+                <option value="302">302 · Temporary</option>
+                <option id="seeOther" value="303" hidden>
+                  303 · See other
+                </option>
+                <option value="307">307 · Temporary</option>
+              </select></label
+            >
+            <label
+              >Incoming query<select id="query">
+                <option value="drop">Drop</option>
+                <option value="preserve">Preserve · review</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Reason<textarea
+              id="reason"
+              rows="2"
+              maxlength="400"
+              autocomplete="off"
+            ></textarea>
+          </label>
+          <div class="pair">
+            <label
+              >Source evidence<textarea
+                id="evidence"
+                rows="2"
+                maxlength="400"
+                autocomplete="off"
+              ></textarea>
+            </label>
+            <label
+              >Language or region<input
+                id="locale"
+                maxlength="400"
+                autocomplete="off"
+                placeholder="Unknown"
+            /></label>
+          </div>
+          <div id="preview" aria-live="polite"></div>
+          <details>
+            <summary>Original row</summary>
+            <pre id="original"></pre>
+            <button id="restore">Restore original row</button>
+          </details>
+        </section>
+      </div>
+      <section class="exports">
+        <h2>Take the plan with you</h2>
+        <p id="scope"></p>
+        <div class="buttons">
+          <button class="primary" id="bulk" disabled>Download Bulk CSV</button>
+          <button class="primary" id="staticDownload" hidden disabled>
+            Download _redirects
+          </button>
+          <button id="plan">Save private plan</button>
+          <button id="report">Download review report</button>
+        </div>
+        <p>
+          To include the plan digest and counts in your app brief, save the
+          private plan and open
+          <a
+            href="https://composer.loftwah.com/init#migration-handoff"
+            target="_blank"
+            rel="noreferrer"
+            >Init</a
+          >. Choose the file there and review the summary before attaching it.
+        </p>
+        <p id="bulkExplanation">
+          Reopen the JSON plan here. The separate report includes original
+          entries and reasons. Keep both files private. The CSV contains only
+          moves with exact source matches. It drops incoming queries and leaves
+          subdomain, subpath and suffix matching off.
+        </p>
+        <p id="staticExplanation" hidden>
+          The file contains exact moves only. It replaces incoming queries, sets
+          every status explicitly and does not create 404 or 410 pages. This
+          editor handles 200 rows. Workers allows 2,000 static rules and 100
+          dynamic rules, with 1,000 characters per rule. Review existing rules
+          before merging. No account settings were checked.
+        </p>
+        <button id="tutorialReceipt" hidden>
+          Compare the recorded Weekender check
+        </button>
+        <details id="proof">
+          <summary>Check a separate routing receipt</summary>
+          <p>
+            Save the private plan before testing. The review report identifies
+            it by SHA-256 and lists the redirect file digest when available. A
+            separate tester can record the actual responses in this template.
+            Keep the addresses private.
+          </p>
+          <button id="template">Download check template</button>
+          <p>
+            Enter the account label, environment, release and UTC check time,
+            such as 2026-12-25T14:00:00Z. Never enter keys or credentials.
+            Record each hop with its exact URL and numeric status. Replace the
+            suggested addresses with what you actually saw. Remove untested
+            rows.
+          </p>
+          <p>
+            Use equivalent, absent, unrelated, error or unknown for content.
+            Enter the observed canonical URL and language. Leave them blank if
+            absent. The permanent move check expects one 301 or 308 and a 200 on
+            the final page. This editor compares supplied evidence only. It
+            cannot verify who produced it.
+          </p>
+          <label
+            >Completed receipt · JSON up to 2 MiB<input
+              id="receipt"
+              type="file"
+              accept=".json"
+          /></label>
+          <p class="blocked" role="status" id="receiptWarning"></p>
+          <div id="findings" role="status"></div>
+          <button id="removeReceipt">Clear routing evidence</button>
+        </details>
+        <details>
+          <summary>Before changing any live routes</summary>
+          <p>
+            Check equivalents for each language, including a real 404 for
+            unknown paths. Serve retired pages with their reviewed 404 or 410.
+            Route WordPress query IDs through a Worker or an appropriate rule.
+          </p>
+          <p>
+            Confirm the old domain, TLS renewal, proxy status, account capacity
+            and rule order. Check earlier Single Redirects, Workers, the
+            framework and static assets. A Bulk list needs its own enabled rule.
+          </p>
+          <p>
+            This tool checks the file only. Test each moved address for one
+            permanent hop, the right page, language and canonical URL before
+            switching. Keep the old redirect service and rollback plan after the
+            WordPress site goes offline.
+          </p>
+          <a
+            href="https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/csv-file-format/"
+            rel="noreferrer"
+            >Cloudflare CSV reference</a
+          >
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

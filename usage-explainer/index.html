@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage Explainer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#162536;background:#eef1f5;font:16px/1.4 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:clamp(12px,3vw,32px)}
+header{display:flex;gap:12px;align-items:center;border-bottom:2px solid #172735;padding:6px 0 12px}
+h1{font-size:clamp(1.4rem,5vw,2.2rem);margin:0;letter-spacing:-.04em}
+svg{flex:none;width:40px}
+h2{font-size:1.2rem;margin:0}
+small,summary{font-weight:bold}
+p{margin:8px 0;max-width:66ch}
+.frame{margin:12px 0;padding:clamp(11px,3vw,22px);background:#192a37;color:white;border-radius:5px}
+output{font:bold clamp(1.7rem,6vw,3.25rem)/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#bbfc72;display:block;margin:.2em 0;overflow-wrap:anywhere}
+#lines{padding:0;list-style:none;margin:8px 0}
+li{border-top:1px solid #526471;padding:9px 0;font-size:.94rem}
+li div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+b{font-family:ui-monospace,monospace}
+.bar{display:block;height:8px;margin:8px 0;background:linear-gradient(90deg,transparent 49.8%,#f6f7fa 49.8% 50.2%,transparent 50.2%),#344856}
+.bar i{display:block;height:100%;background:#bbfc72}
+.bar .fall{background:#ff995c}
+#expand{color:#192a37;background:#bbfc72}
+#excluded{padding:0;list-style:none;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#missing{overflow-wrap:anywhere;color:#d6e2ec}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+[hidden]{display:none!important}label{font-weight:650;min-width:0}
+button,textarea{display:block;font:inherit;background:#fff;color:inherit;border:1px solid #65748a;border-radius:4px;padding:10px;min-height:46px}
+textarea{width:100%;font:16px/1.4 ui-monospace,monospace;margin:5px 0}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.68;cursor:default}
+#compare{background:#1347c6;color:white;border-color:#1347c6;flex:2}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.buttons button{flex:1;white-space:nowrap}
+summary{cursor:pointer;min-height:44px;padding:11px 0}
+input{display:block;max-width:100%;font:inherit;font-size:.9rem;min-height:44px}
+input::file-selector-button{min-height:44px;border:1px solid #65748a;border-radius:4px;background:white;font:inherit}
+:focus-visible{outline:3px solid #bb4800;outline-offset:3px}
+#warning{color:#8e2509;font-weight:650;overflow-wrap:anywhere}
+#state{color:#ffce94}
+</style>
+<main>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#192a37"/><path stroke="#bbfc72" stroke-width="5" d="M20 10h14M20 30h8"/><path stroke="#ff995c" stroke-width="5" d="M6 20h14"/><path stroke="white" d="M20 5v30"/></svg><h1>Usage Explainer</h1></header>
+<p>Compare two UTC days of requests. Only services counted on both days contribute to the change.</p>
+<section class="frame" aria-label="Comparison">
+<small id="state">Fictional example</small>
+<output id="net" aria-label="Change in comparable requests"></output>
+<p id="dates"></p><h2 id="heading">Largest changes</h2>
+<ol id="lines"></ol><button id="expand" hidden aria-expanded="false" aria-controls="lines">Show all changes</button><p id="missing"></p><ul id="excluded"></ul>
+</section>
+<h2>Daily counts</h2>
+<p>Use a UTC date, then one alias and count per line. Enter 0 for a measured zero, ~2400 for an estimate or ? for a gap. Only measured counts affect the totals. Never paste tokens, URLs or the original report. Files stay in this tab.</p>
+<div class="grid">
+<div><label>Earlier day<textarea id="first" rows="6" maxlength="8192" spellcheck="false"></textarea></label><input type="file" id="a" aria-label="Load earlier text file" accept="text/plain,.txt"></div>
+<div><label>Later day<textarea id="last" rows="6" maxlength="8192" spellcheck="false"></textarea></label><input type="file" id="b" aria-label="Load later text file" accept="text/plain,.txt"></div>
+</div>
+<p id="warning" role="alert"></p>
+<div class="buttons"><button id="compare">Compare days</button><button id="save">Save report</button><button id="example">Example</button><button id="undo" disabled>Undo</button></div>
+<label id="manual" hidden>Copy this report to a JSON file<textarea id="copy" readonly rows="5"></textarea></label><details><summary>Reopen a saved report</summary><label>Choose your JSON report<input type="file" id="report" accept=".json,application/json"></label><p>We compare the saved inputs again. The totals stored in the file are ignored.</p></details>
+<details><summary>What do the bars mean?</summary><p>Each bar shows the size of the change against the biggest difference. Increases point right. Decreases point left. A zero means you explicitly counted no requests. A missing count stays unknown.</p><p>Use the same anonymous alias on both days. Add up event types for each service before comparing. The report contains those aliases and counts. A higher count can cost nothing extra inside an allowance. Pricing can also depend on processor time or storage. This tool has no billing access.</p></details>
+</main><script type="module" src="./src/app.mjs"></script></html>

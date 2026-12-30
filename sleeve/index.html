@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sleeve · Release credits</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #14141b;
+      color: white;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: clamp(14px, 3vw, 36px);
+    }
+    h1 {
+      font-size: clamp(3rem, 9vw, 6rem);
+      margin: 0;
+      letter-spacing: -0.08em;
+      line-height: 1;
+    }
+    h1:before {
+      content: "◍";
+      color: #fd6547;
+    }
+    p {
+      line-height: 1.5;
+    }
+    section,
+    article {
+      min-width: 0;
+    }
+    #desk {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: 1fr 1fr;
+    }
+    button,
+    textarea,
+    select {
+      padding: 10px;
+      font: inherit;
+      color: inherit;
+      background: #30313c;
+      border: 1px solid #9294a0;
+      border-radius: 4px;
+      min-height: 46px;
+      max-width: 100%;
+    }
+    textarea {
+      width: 100%;
+      margin: 8px 0;
+      font: 15px/1.6 monospace;
+      display: block;
+    }
+    button {
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: white;
+    }
+    button[aria-pressed="true"],
+    #apply {
+      color: #111;
+      background: #ff826c;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    article {
+      border-top: 1px solid #565869;
+      padding: 12px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #bbd5ff;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 750;
+    }
+    small {
+      display: block;
+      color: #ced0db;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      margin: 16px 0;
+    }
+    #status {
+      color: #ffab9a;
+    }
+    *:focus-visible {
+      outline: 3px solid #aefb6a;
+      outline-offset: 3px;
+    }
+    @media (max-width: 760px) {
+      #desk {
+        grid-template-columns: 1fr;
+      }
+    }
+    input { display:block; max-width:100%; min-height:44px; font:inherit }
+    input::file-selector-button { min-height:44px }
+    article a[href] { display:flex; align-items:center; min-height:44px }
+  
+/* WebKit's native popup can ignore min-height. Keep the native menu and draw its cue. */
+@media (forced-colors: none) {
+  body select {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 46px !important;
+    padding-inline-end: 32px !important;
+    background-image: linear-gradient(45deg, transparent 49%, currentColor 51%), linear-gradient(135deg, currentColor 49%, transparent 51%) !important;
+    background-size: 6px 6px !important;
+    background-position: right 16px center, right 10px center !important;
+    background-repeat: no-repeat !important;
+  }
+}
+[hidden] { display:none!important }
+#family { overflow-wrap:anywhere }
+#family h2 { font-size:1.12rem; margin:1.2em 0 .4em }
+#lineage { padding-inline-start:1.6em; line-height:1.6 }
+#lineage li::marker { color:#ffab9a; font-variant-numeric:tabular-nums }
+#confirm { background:#ffab9a; color:#131519 }
+</style>
+  <main>
+    <h1>Sleeve</h1>
+    <p>
+      Make a link card that credits the original release. The example uses
+      fictional artists and addresses.
+    </p>
+    <div id="desk">
+      <section aria-label="Edit credits">
+        <label
+          >Title | maker | version | public URL | parent ID | release ID<textarea rows="7" id="list" spellcheck="false">
+Jetty | Moss | v1 | https://example.org/jetty | | 1
+After dark | Pippa | v2 | https://example.org/dark | 1 | 2
+Low tide | River | v3 | https://example.org/low | 1 | 3</textarea>
+        </label>
+        <div class="row">
+          <button id="apply">Update links</button
+          ><button id="undo" disabled>Undo</button
+          ><button id="source">Save list</button>
+        </div>
+        <label>Open list<input type="file" id="open" accept=".txt,text/plain"></label>
+        <p id="status" role="status"></p><button id="confirm" hidden>Apply changed credits</button><button id="discard" hidden>Keep original credits</button>
+        <p>
+          Use a dash in place of a URL to withdraw the link and keep its credit.
+          Keep each release ID when moving lines. Leave the parent ID blank for an original. Only include work you have
+          permission to share. Links are never fetched here.
+        </p>
+      </section>
+      <section aria-label="Release card">
+        <div class="row">
+          <label
+            >Maker
+            <select id="filter"></select></label
+          ><button id="png">Save card</button>
+        </div>
+        <canvas width="1200" height="900" id="card" role="img"></canvas>
+        <section id="family">
+          <h2>Credit history</h2>
+          <ol id="lineage"></ol>
+          <button id="branch">Save this credit chain</button>
+          <p>Includes the pinned release and its sources. Credits alone give no permission to redistribute the work.</p>
+        </section>
+        <div id="links"></div>
+      </section>
+    </div>
+    <script type="module" src="./editor.js"></script>
+  </main>
+</html>

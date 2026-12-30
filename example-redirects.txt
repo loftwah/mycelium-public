@@ -1,0 +1,2 @@
+/weekender-demo/guide/ https://app-composer-migration-map.loftwah.workers.dev/weekender-demo/weekend-guide/?via=archive 301
+/weekender-demo/policy/ https://app-composer-migration-map.loftwah.workers.dev/weekender-demo/about/editorial-policy/?via=archive 308

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Keep a reader’s old link working · Migration Map</title>
+    <link rel="stylesheet" href="./migration-map/map.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="map-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="36" height="36" aria-hidden="true">
+  <rect fill="#07544c" width="44" height="44" rx="11"/>
+  <path d="M11 30V18a6 6 0 0 1 12 0v7a5 5 0 0 0 10 0V12m-5 5 5-5 5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="32" r="4.5" fill="#ffd098"/>
+</svg>Migration Map</strong><a href="/">Open the editor</a>
+    </header>
+    <main>
+      <h1>Keep a reader’s old link working</h1>
+      <p>
+        Imagine someone bookmarked the Macedon Weekender editorial policy. The
+        publisher has moved it under About. Try the fictional sample before
+        opening your own files.
+      </p>
+      <h2>Fix two entries</h2>
+      <ol>
+        <li>
+          In the editor, select entry 3. Give <code>/policy/</code> the
+          destination <code>/about/editorial-policy/</code>. Keep the permanent
+          move and drop the incoming query.
+        </li>
+        <li>
+          Open entry 4. Its WordPress link uses <code>/?p=123</code>. A Bulk
+          source cannot match the query. Choose
+          <strong>Exclude with a reason</strong> and describe who will check the
+          ID and handle that route separately.
+        </li>
+        <li>
+          Check the review. Two moves qualify for the headerless Bulk CSV. The
+          winter event still needs a 410 response from the site. An exclusion
+          leaves a job for someone to do.
+        </li>
+      </ol>
+      <p><a href="/">Try the sample</a></p>
+      <h2>Bring your own inventory</h2>
+      <p>
+        Start with known addresses or open a WordPress 1.2 XML export. Choose
+        the public content types to inspect. Check old links against actual
+        permalinks. Exported content may omit previous redirects, unpublished
+        pages and attachment destinations.
+      </p>
+      <p>
+        Save the private JSON plan to resume. Keep downloads out of shared
+        folders. The plan and report can include original addresses, decisions
+        and notes. Only use files you have permission to inspect.
+      </p>
+      <p><a href="/weekender-demo/">Follow two old Weekender links on this host</a> and check where each reader lands.</p>
+      <h2>Before switching sites</h2>
+      <p>
+        The editor checks the file in this tab. It never visits the addresses or
+        installs a rule. Check proxy status, rule order, capacity, language
+        equivalents and the old site’s certificate with the person who manages
+        the domain. Test each move for a single hop and the right final page.
+        Keep a rollback plan.
+      </p>
+      <p><a href="./migration-map/">Return to Migration Map</a></p>
+    </main>
+  </body>
+</html>

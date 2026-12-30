@@ -1,0 +1,120 @@
+.lk-guest {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px;
+  background: #f3f4f5;
+  color: #181b1e;
+  overflow-wrap: anywhere;
+  color-scheme: light;
+}
+.lk-guest :is(h2, h3, p, strong, label) {
+  color: inherit;
+  letter-spacing: normal;
+}
+.lk-guest h2 {
+  font: 750 32px/1 system-ui;
+}
+.lk-guest nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lk-guest :is(input, button) {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  font: 600 16px/1.3 system-ui;
+  border: 1px solid #737679;
+  border-radius: 6px;
+  padding: 10px;
+  background: white;
+  color: #1a1d20;
+  min-height: 44px;
+}
+.lk-guest input:not([type="checkbox"]) {
+  width: 100%;
+  margin-top: 4px;
+}
+.lk-guest input[type="checkbox"] {
+  width: 24px;
+  margin-right: 10px;
+  float: left;
+  accent-color: #1a1d20;
+}
+.lk-guest label {
+  display: block;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.lk-guest label:has(input[type="checkbox"]) {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+.lk-guest button {
+  display: inline-block;
+  background: #22272a;
+  color: white;
+  cursor: pointer;
+  margin: 3px 3px 3px 0;
+  box-shadow: 0 2px #737679;
+}
+.lk-guest :focus-visible {
+  outline: 3px solid #0069b1;
+  outline-offset: 2px;
+}
+.lk-guest :is(form, article) {
+  display: block;
+  padding: 16px;
+  background: white;
+  margin: 16px 0;
+  border-radius: 10px;
+  border-top: 4px solid #ff6833;
+}
+.lk-guest form button {
+  background: #ff6833;
+  color: #151515;
+}
+.lk-guest article p {
+  white-space: pre-line;
+}
+.lk-guest img {
+  max-height: 280px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.lk-guest output {
+  display: block;
+  margin-top: 12px;
+  color: #713210;
+}
+.lk-space [data-book] {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  background: #22272a;
+  color: #fff;
+  padding: 12px;
+  font: 600 16px system-ui;
+  border: 0;
+  border-left: 6px solid #ff6833;
+  cursor: pointer;
+}
+.lk-space [data-book]:focus-visible {
+  outline: 3px solid #ff6833;
+  outline-offset: -3px;
+}
+
+.lk-guest button[hidden] {
+  display: none;
+}
+
+.lk-guest details summary {cursor:pointer; padding:16px 0;}
+
+.lk-guest article button[hidden] {
+  display: none;
+}
+.lk-guest article [role="group"] button:last-child {
+  background: #92263c;
+  color: white;
+}

@@ -1,0 +1,92 @@
+<style>
+#handoff,#station {font:500 14px/1.45 system-ui,sans-serif;color:#f6f7fa;background:#212329}
+#station{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px}
+#handoff{margin:auto;position:fixed;inset:0;width:min(420px,94vw);padding:20px;border:1px solid #626369;border-radius:16px;box-shadow:0 14px 70px #08081066;max-height:90dvh;overflow:auto;box-sizing:border-box}
+#handoff::backdrop{background:#0d0f16a0}
+#handoff h2{font:700 23px/1.2 system-ui;margin:0 0 10px;color:white}
+#handoff p{margin:12px 0;color:#e2e6eb}
+#station button,#handoff button{background:#e4e7ec;color:#191a21;min-height:44px;cursor:pointer;border:0;border-radius:7px;padding:8px 14px;box-shadow:inset 0 -3px 0 #080a1833;font:700 14px system-ui;margin:0}
+#station #checkpoint,#handoff .primary{background:#ff9158}
+#handoff button:active,#station button:active{box-shadow:none;transform:translateY(2px)}
+#station button:disabled,#handoff button:disabled{opacity:.6;cursor:default}
+#station button:focus-visible,#handoff :focus-visible{outline:3px solid #a4dbff;outline-offset:2px}
+#handoff label{display:block;margin:12px 0}
+#handoff input{width:100%;margin:6px 0 0;display:block;padding:8px;background:#13161c;border:1px solid #777d88;color:white;border-radius:5px;box-sizing:border-box;min-height:44px;font:16px monospace}
+#handoff #checkpoint-note{color:#ffbd95}
+#handoff .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+#handoff small{font:700 12px monospace;letter-spacing:1.5px;color:#ffab7e}
+#handoff [hidden],#station [hidden],[data-kept],[data-open-kept],[data-keep-result],[data-return-draw]{display:none!important}
+</style>
+<nav id="station" aria-label="Draw files and storage">
+<button type="button" id="checkpoint">Resume series</button>
+<button type="button" id="local-save" disabled>Save result</button>
+<button type="button" id="pick-result">Open result</button>
+<input type="file" hidden accept=".json" id="local-open">
+<span id="local-hint" role="status">Local only · Results include all choices.</span>
+<div id="member-draw" hidden>
+<label id="member-choice"><input type="checkbox" autocomplete="off" id="save-member">Save my next draw and all choices in Oyster. Anyone using this account with the ID can play for 30 days.</label>
+<button type="button" id="lookup-member" aria-expanded="false" aria-controls="lookup-fields">Resume by ID</button>
+<button type="button" id="watch-toggle" aria-expanded="false" aria-controls="watch-fields">Watch a draw</button>
+<div class="member-line" id="watch-fields" hidden>
+<label>Read-only code<input id="watch-code" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="64"></label>
+<button type="button" id="watch-open">Open shared draw</button>
+</div>
+<button type="button" id="watch-leave" hidden>Stop watching</button>
+<div class="member-line" id="lookup-fields" hidden>
+<label>Draw ID for this account<input id="member-id" maxlength="36" spellcheck="false" autocomplete="off"></label>
+<button type="button" id="resume-member">Open saved draw</button>
+</div>
+<div class="member-line" id="saved-member" hidden>
+<label>Draw ID<input id="draw-id" readonly></label>
+<button type="button" id="check-score" hidden>Check saved score</button>
+<button type="button" id="copy-id">Copy ID</button>
+<button type="button" id="share-result">Share result</button>
+<button type="button" id="revoke-result">Revoke access</button>
+</div>
+<span role="status" id="member-status"></span>
+</div>
+</nav>
+<dialog id="handoff" aria-labelledby="handoff-title">
+<small>SPIN / LOCAL FILE</small>
+<h2 id="handoff-title">Resume series</h2>
+<p id="checkpoint-summary"></p>
+<p>Keep the file and code separate. Anyone with both can see the choices, predict future spins and continue a copy. Copies don’t sync.</p>
+<div id="incoming">
+<label>Series file<input id="checkpoint-file" type="file" accept=".spin"></label>
+<label>Recovery code<input type="password" autocomplete="off" autocorrect="off" spellcheck="false" id="checkpoint-code" maxlength="80"></label>
+</div>
+<div id="outgoing" hidden>
+<p>Save this code separately before closing. Spin can’t recover it.</p>
+<label>Recovery code<input id="checkpoint-key" autocomplete="off" type="password" readonly></label>
+<div class="row"><button id="reveal">Show code</button><button id="copy">Copy code</button></div>
+</div>
+<p role="status" id="checkpoint-note"></p>
+<div class="row"><button id="dismiss">Close</button><button id="confirm-transfer" class="primary">Resume series</button></div>
+</dialog>
+<style>
+#member-draw{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:center;border-top:1px solid #4a4f57;padding-top:6px}
+#member-draw label,#member-draw .member-line,#member-sharing .member-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+#member-draw label{min-height:44px}
+#member-draw #member-choice{display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left}
+#member-draw input:not([type=checkbox]),#member-sharing input{box-sizing:border-box;font:500 14px monospace;width:min(328px,84vw);min-height:44px;padding:7px;color:white;background:#13161c;border:1px solid #777d88;border-radius:6px}
+#member-draw input[type=checkbox]{appearance:auto;accent-color:#a8f848;width:21px;height:21px;cursor:pointer}
+#member-draw input:focus-visible,#member-sharing :focus-visible{outline:3px solid #a4dbff;outline-offset:2px}
+#member-draw #member-status{color:#ffbd95;overflow-wrap:anywhere}
+#member-sharing{position:fixed;inset:0;margin:auto;background:#212329;color:#f6f7fa;width:min(420px,95vw);box-sizing:border-box;max-height:90dvh;padding:18px;border-radius:14px;border:1px solid #626369;overflow:auto;font:500 15px/1.5 system-ui,sans-serif}
+#member-sharing::backdrop{background:#0d0f16ad}
+#member-sharing h2{font:700 23px/1.2 system-ui;color:white}
+#member-sharing p,#member-sharing input{margin:14px 0}
+#member-sharing button{font:700 14px system-ui;padding:8px 14px;min-height:44px;background:#e4e7ec;color:#191a21;border-radius:7px;cursor:pointer}
+#member-sharing #confirm-sharing,#station #share-result{background:#befe6a}
+#member-sharing [hidden]{display:none!important}
+</style>
+<dialog id="member-sharing" aria-labelledby="member-share-heading">
+<h2 id="member-share-heading">Share the result</h2>
+<p id="share-disclosure">Anyone with the code can read all choices and the outcome for up to 15 minutes. A new code replaces the previous one. Send it separately to someone you trust. You can revoke access from this draw.</p>
+<div id="ticket-box" hidden>
+<label>Read-only code<input id="share-ticket" type="password" autocomplete="off" spellcheck="false" readonly></label>
+<div class="member-line"><button id="show-ticket">Show code</button><button id="copy-ticket">Copy code</button></div>
+</div>
+<p id="ticket-status" role="status"></p>
+<div class="member-line"><button id="close-sharing">Close</button><button id="confirm-sharing">Create 15-minute code</button></div>
+</dialog>

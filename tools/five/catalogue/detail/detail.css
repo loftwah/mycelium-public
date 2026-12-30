@@ -1,0 +1,113 @@
+.archive-piece .piece-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.archive-piece :is(input, textarea) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+.archive-piece [hidden],
+.archive-piece p:empty {
+  display: none !important;
+}
+.archive-piece summary {
+  padding: 12px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.archive-piece button,
+.gallery-focus-footer button {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.gallery-focus-dialog {
+  --color-background: #101216;
+  --color-foreground: #f4f6fa;
+  --color-muted: #cdd1d8;
+  --color-control-border: #5e646c;
+  --color-accent: #c5ff47;
+  --color-surface: #22262b;
+  overflow: auto;
+}
+.gallery-focus-dialog :is(header, footer) {
+  background: #14171bef;
+  color: var(--color-foreground);
+}
+.gallery-focus-dialog :is(p, h2) {
+  overflow-wrap: anywhere;
+}
+.gallery-focus-footer button {
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+.archive-piece button[aria-pressed="true"],
+.gallery-focus-footer button[aria-pressed="true"] {
+  background: #c5ff47;
+  color: #111;
+}
+.gallery-focus-dialog :focus-visible {
+  outline: 3px solid #a4dbff;
+  outline-offset: 3px;
+}
+.archive-piece [data-files] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.archive-piece input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+}
+.archive-piece [data-frame] canvas {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 44vh;
+  object-fit: contain;
+}
+.archive-piece [data-frame] :is(select, label),
+.archive-piece label:has([data-preview-input]) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-block: 8px;
+  min-height: 44px;
+}
+.archive-piece a[target="_blank"] {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+dialog.artwork-study {
+  width: min(80rem, 96vw);
+  max-width: 96vw;
+  height: auto;
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 28px);
+  color: inherit;
+  background: var(--color-background, Canvas);
+  overflow: auto;
+  border: 1px solid #8887;
+  border-radius: 14px;
+}
+dialog.artwork-study[open] {
+  display: block;
+}
+dialog.artwork-study::backdrop {
+  background: #000a;
+}

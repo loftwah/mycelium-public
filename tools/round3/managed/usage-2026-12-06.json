@@ -1,0 +1,56 @@
+{
+  "input": [
+    "2026-12-05\ngallery 2400\nnotes 1800\nradio 20\nhelp 380\narchive 940",
+    "2026-12-06\nnotes 500\ngallery 5700\nhelp 690\nradio 470\nsearch 12"
+  ],
+  "result": {
+    "earlier": "2026-12-05",
+    "later": "2026-12-06",
+    "comparable": 4,
+    "first": 4600,
+    "last": 7360,
+    "delta": 2760,
+    "changes": [
+      {
+        "id": "gallery",
+        "earlier": 2400,
+        "later": 5700,
+        "delta": 3300
+      },
+      {
+        "id": "notes",
+        "earlier": 1800,
+        "later": 500,
+        "delta": -1300
+      },
+      {
+        "id": "radio",
+        "earlier": 20,
+        "later": 470,
+        "delta": 450
+      },
+      {
+        "id": "help",
+        "earlier": 380,
+        "later": 690,
+        "delta": 310
+      }
+    ],
+    "unknown": [
+      {
+        "id": "archive",
+        "earlier": 940,
+        "later": null,
+        "earlierEstimate": null,
+        "laterEstimate": null
+      },
+      {
+        "id": "search",
+        "earlier": null,
+        "later": 12,
+        "earlierEstimate": null,
+        "laterEstimate": null
+      }
+    ]
+  }
+}

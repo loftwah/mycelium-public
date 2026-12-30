@@ -1,0 +1,28 @@
+    <details class="gallery-piece-section" data-frame hidden>
+      <summary>Crop a copy</summary>
+      <label>Format
+        <select>
+          <option value="1080x1080">Square · 1080 × 1080</option>
+          <option value="1080x1350">Feed · 1080 × 1350</option>
+          <option value="1080x1920">Story · 1080 × 1920</option>
+          <option value="1200x630">Link card · 1200 × 630</option>
+          <option value="1600x900">Wide · 1600 × 900</option>
+        </select>
+      </label>
+      <label>Framing
+        <select data-fit>
+          <option value="fill">Fill the frame</option>
+          <option value="fit">Keep whole image · transparent margins</option>
+        </select>
+      </label>
+      <canvas aria-label={`Crop preview of ${artwork.title}`} hidden></canvas>
+      <label>Horizontal<input type="range" value="50" /></label>
+      <label>Vertical<input type="range" value="50" /></label>
+      <label>Zoom<input type="range" min="1" max="3" step=".01" value="1" /></label>
+      <p role="status"></p>
+      <div class="gallery-piece-actions">
+        <button class="button" type="button" disabled>Save PNG</button>
+        <button class="secondary" type="button">Reset crop</button>
+      </div>
+      <p>Keep the credit with your crop. Check permission before you publish.</p>
+    </details>

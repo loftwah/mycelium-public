@@ -1,0 +1,22 @@
+import { library, maxParts, stride } from './library-backend.mjs'
+const drumRevision=z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
+const drumName=z.string().min(1).max(260)
+const drumIndex=z.number().int().nonnegative().lt(maxParts)
+const drumTransfer={name:drumName,revision:drumRevision,transfer:z.string().uuid(),total:z.number().int().min(1).max(maxParts)}
+const drumMethod=(write:boolean)=>defineAppMethod({
+ hidden:true,requires:[],effect:write?'write':'read',
+ description:write?'Update your private SP-16 library.':'Read your private SP-16 projects and samples.',
+ input:write?z.union([
+ z.strictObject({op:z.literal('beginCopy'),revision:drumRevision,count:drumRevision}),
+ z.strictObject({op:z.enum(['enable','pause','erase','finishCopy']),revision:drumRevision}),
+ z.strictObject({op:z.literal('remove'),name:drumName,revision:drumRevision}),
+ z.strictObject({op:z.literal('put'),...drumTransfer,index:drumIndex,chunk:z.string().max(stride)}),
+ z.strictObject({op:z.literal('commit'),...drumTransfer})
+ ]):z.union([
+ z.strictObject({op:z.literal('state')}),
+ z.strictObject({op:z.literal('list'),revision:drumRevision,offset:drumRevision}),
+ z.strictObject({op:z.literal('get'),revision:drumRevision,name:drumName,index:drumIndex})
+ ]),
+ output:z.strictObject({status:z.number(),revision:drumRevision.optional(),enabled:z.boolean().optional(),names:z.array(drumName).max(24).optional(),total:z.number().int().optional(),chunk:z.string().max(stride).optional()}),
+ handler:(input,context:any,caller)=>library(context.ctx.storage.sql,caller,write,input)
+})

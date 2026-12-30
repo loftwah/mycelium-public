@@ -1,0 +1,27 @@
+{
+  "name": "maestro-spin",
+  "private": true,
+  "fungi": {
+    "appId": "app_a54ee76129f9484abe238",
+    "app": {
+      "displayName": "Spin",
+      "icon": "fungi",
+      "capabilities": [],
+      "handlers": [],
+      "roles": []
+    },
+    "build": {
+      "kind": "bundled-html",
+      "entry": "bundle/index.html",
+      "assetBase": "./",
+      "backend": null,
+      "maxOutputBytes": 67108864,
+      "assets": {
+        "maxManifestBytes": 1048576,
+        "maxObjects": 1024,
+        "maxObjectBytes": 16777216,
+        "maxTotalBytes": 67108864
+      }
+    }
+  }
+}

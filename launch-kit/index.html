@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Launch Kit — artwork into an app identity</title>
+    <meta
+      name="description"
+      content="Prepare icons, install artwork and social images in your browser. Inspect the actual files, export a portable package and deliberately bring it into App Composer."
+    />
+    <link
+      rel="canonical"
+      href="https://composer-launch-kit.loftwah.workers.dev/"
+    />
+    <link
+      rel="preload"
+      href="./brand/space-latin-20261018.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./brand/launcher.css" />
+    <link rel="icon" href="./brand/night-signal-icon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./brand/night-signal-icon-180.png" />
+    <meta
+      property="og:title"
+      content="Launch Kit — artwork into an app identity"
+    />
+    <meta
+      property="og:description"
+      content="Make app icons, profile cards and social artwork from a local image."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://composer-launch-kit.loftwah.workers.dev/"
+    />
+    <meta
+      property="og:image"
+      content="https://composer-launch-kit.loftwah.workers.dev/brand/launch-kit-social-20261118.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Launch Kit. Icons, profile cards and launch assets. A purple radio with a moth in flight."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Launch Kit — artwork into an app identity"
+    />
+    <meta
+      name="twitter:description"
+      content="Make app icons, profile cards and social artwork from a local image."
+    />
+    <meta
+      name="twitter:image"
+      content="https://composer-launch-kit.loftwah.workers.dev/brand/launch-kit-social-20261118.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Launch Kit. Icons, profile cards and launch assets. A purple radio with a moth in flight."
+    />
+    <script type="module" src="./modules/client.js"></script>
+    
+  <script type="module" src="./modules/tasks.js"></script></head>
+  <body>
+    <a class="skip" href="#workspace">Skip to the editor</a>
+    <header>
+      <a class="wordmark" target="_blank" rel="noopener noreferrer" href="https://composer-launch-kit.loftwah.workers.dev/">
+        <img
+          src="./brand/apps/launch-kit-20261023-32.png"
+          width="32"
+          height="32"
+          alt=""
+        />
+        <span>Launch Kit<small>by App Composer</small></span>
+      </a>
+      <nav class="app-tools" aria-label="App controls">
+        <button
+          id="theme"
+          class="secondary"
+          aria-label="Dark theme"
+          aria-pressed="true"
+          title="Change theme"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <div id="task-bar">
+      <nav class="task-nav" aria-label="Choose what to make">
+        <button type="button" disabled data-mode="package" aria-pressed="true">Full package</button>
+        <button type="button" disabled data-mode="icons" aria-pressed="false">App icons</button>
+        <button type="button" disabled data-task="profile" aria-pressed="false">Profile card</button>
+        <button type="button" disabled data-task="help" aria-pressed="false">Help</button>
+      </nav>
+      <div class="sample-readiness"><span id="sample-progress" role="status">Opening editors…</span>
+        <button type="button" hidden id="retry-examples">Retry</button></div>
+    </div>
+    <main id="workspace">
+      <div class="intro">
+        <div>
+          <h1>Will it work at 16px?</h1>
+          <p>
+            Compare crops on light and dark tabs, a phone and a shared link.
+            Download the icons, social card and web manifest together.
+          </p>
+          <p id="device-note">
+            On desktop, choose local artwork and save the package. On a phone,
+            check that your browser can save PNGs and reopen ZIP files.
+          </p>
+        </div>
+        <div class="primary-actions">
+          <button id="compare-crops" aria-haspopup="dialog" disabled>
+            Compare crops
+          </button>
+          <button class="secondary" id="export" disabled>
+            Download package <span aria-hidden="true">↓</span></button
+          ><a href="#package" class="quiet">Inspect the package</a>
+        </div>
+      </div>
+      <section class="profile-entry" aria-label="Profile card examples">
+        <a href="#card-panel" data-card="river-typography"
+          ><img
+            src="./examples/river-typography.png"
+            alt="River Morgan typography-first fictional profile card"
+          /><span>Words first</span></a
+        ><a href="#card-panel" data-card="night-signal-music"
+          ><img
+            src="./examples/night-signal-music.png"
+            alt="Night Signal fictional music profile card"
+          /><span>Your approved artwork</span></a
+        ><a href="#card-panel" data-card="field-notes-editorial"
+          ><img
+            src="./examples/field-notes-editorial.png"
+            alt="Field Notes fictional editorial profile card"
+          /><span>A banner-led introduction</span></a
+        >
+      </section>
+      <nav class="workbench-jumps" aria-label="Workbench sections">
+        <div>
+          <a href="#drop">Artwork</a>
+          <a href="#preview-heading">Previews</a>
+          <a href="#package">Package</a>
+        </div>
+        <button
+          id="solid-controls"
+          class="secondary"
+          type="button"
+          aria-label="Solid controls"
+          aria-pressed="false"
+          hidden
+        >
+          <span class="material-check" aria-hidden="true"></span>Solid
+        </button>
+      </nav>
+      <div
+        class="mobile-preview" role="group"
+        data-image="social-1200x630.png"
+        aria-label="Current generated social image"
+      ></div>
+      <div class="workspace">
+        <aside aria-label="Identity controls">
+          <section id="drop" class="source" tabindex="-1">
+            <div>
+              <h2>Your artwork</h2>
+              <p id="source-info" role="status">
+                Loading the fictional Night Signal sample…
+              </p>
+            </div>
+            <label class="file-button"
+              >Choose an image<input
+                id="source"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                aria-describedby="source-info source-status device-note"
+            /></label>
+            <p
+              id="source-status"
+              class="palette-status small"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <p class="small">
+              Or drop it here · PNG, JPEG, WebP · up to 10 MiB / 16 MP
+            </p>
+            <p class="small">
+              Both samples are fictional. The wide landscape is for trying your
+              own icon crop and fit.
+            </p>
+            <button
+              type="button"
+              class="text-button"
+              data-sample="night-signal"
+            >
+              Use the Night Signal sample
+            </button>
+            <button type="button" class="text-button" data-sample="field-notes">
+              Use the Field Notes landscape
+            </button>
+            <p class="privacy">
+              Your source stays on this device. No account or upload.
+            </p>
+          </section>
+          <form id="controls">
+            <fieldset>
+              <legend>Icon treatment</legend>
+              <button
+                type="button"
+                id="frame-source"
+                aria-haspopup="dialog"
+                disabled
+              >
+                Frame by hand
+              </button>
+              <button
+                id="compare-source"
+                type="button"
+                aria-haspopup="dialog"
+                class="secondary"
+                disabled
+              >
+                Compare crops
+              </button>
+              <label
+                >Fit<select id="icon-fit" name="fit">
+                  <option value="contain">Keep the whole image</option>
+                  <option value="cover">Fill and crop</option>
+                </select></label
+              >
+              <label
+                >Crop zoom<input
+                  type="range"
+                  name="zoom"
+                  min="100"
+                  max="300"
+                  value="100"
+              /></label>
+              <div class="paired">
+                <label
+                  >Horizontal focus<input
+                    type="range"
+                    name="x"
+                    min="0"
+                    max="100"
+                    value="50" /></label
+                ><label
+                  >Vertical focus<input
+                    type="range"
+                    name="y"
+                    min="0"
+                    max="100"
+                    value="50"
+                /></label>
+              </div>
+              <label
+                >Icon breathing room<input
+                  type="range"
+                  name="spacing"
+                  min="0"
+                  max="40"
+                  value="12" /></label
+              ><label
+                >Maskable breathing room<input
+                  type="range"
+                  name="maskSpacing"
+                  min="22"
+                  max="40"
+                  value="24"
+              /></label>
+              <p class="small">
+                Adaptive icons keep the whole artwork within the central safe
+                circle and use a solid background.
+              </p>
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  id="icon-alpha"
+                  name="transparent"
+                  checked
+                />Keep ordinary icons transparent</label
+              >
+            </fieldset>
+            <fieldset>
+              <legend>Identity colours</legend>
+              <div class="colours">
+                <label
+                  >Paper<input
+                    type="color"
+                    name="background"
+                    value="#ffffff" /></label
+                ><label
+                  >Accent<input
+                    type="color"
+                    name="accent"
+                    value="#fc5b05" /></label
+                ><label
+                  >Ink<input type="color" name="ink" value="#211d30"
+                /></label>
+              </div>
+              <details class="palette-import">
+                <summary id="studio-palette">
+                  Import a Media Studio palette
+                </summary>
+                <p class="small">
+                  Choose a local palette file. Its colours are shown here only;
+                  nothing changes until you pick a swatch and apply it.
+                </p>
+                <label
+                  >Palette file<input
+                    id="palette-file"
+                    type="file"
+                    accept="application/json,.json"
+                /></label>
+                <p
+                  id="palette-status"
+                  class="palette-status small"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+                <div
+                  id="palette-swatches"
+                  class="palette-swatches"
+                  role="group"
+                  aria-label="Imported palette colours"
+                ></div>
+                <div id="palette-assign" class="palette-assign" hidden>
+                  <label
+                    >Apply selected colour to<select id="palette-target">
+                      <option value="background">Paper (background)</option>
+                      <option value="accent">Accent</option>
+                      <option value="ink">Ink</option>
+                    </select></label
+                  >
+                  <button type="button" id="palette-apply">
+                    Apply to identity colour
+                  </button>
+                </div>
+              </details>
+            </fieldset>
+            <fieldset>
+              <legend>Your shared link</legend>
+              <label
+                >Title<input
+                  name="title"
+                  maxlength="80"
+                  value="Night Signal"
+                  aria-describedby="title-hint"
+                  required
+              /></label>
+              <p
+                id="title-hint"
+                class="small"
+                role="status"
+                aria-atomic="true"
+              ></p>
+              <label
+                >Subtitle<input
+                  name="subtitle"
+                  maxlength="160"
+                  value="Good company after dark." /></label
+              ><label
+                >Image description<textarea
+                  name="alt"
+                  maxlength="300"
+                  rows="2"
+                  aria-describedby="alt-hint"
+                >
+A purple analogue radio tuning in beside a curious moth.</textarea>
+              </label>
+              <p
+                id="alt-hint"
+                class="small"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <label
+                >Composition<select name="layout">
+                  <option value="split">Signal · split colour</option>
+                  <option value="poster">After hours · open paper</option>
+                  <option value="band">On air · title band</option>
+                </select></label
+              >
+            </fieldset>
+          </form>
+          <details class="reopen">
+            <summary>Open a saved kit</summary>
+            <p class="small">
+              Choose launch-kit.zip to compare or download saved PNGs. To edit
+              from launch-kit.json, you’ll also need the original image.
+            </p>
+            <label
+              >Package ZIP or settings JSON<input
+                id="config"
+                type="file"
+                accept=".zip,application/zip,.json,application/json"
+            /></label>
+            <p
+              id="config-status"
+              class="palette-status small"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </details>
+        </aside>
+        <div class="preview-column">
+          <div class="feedback">
+            <p id="status" role="status" aria-live="polite">
+              Preparing your identity…
+            </p>
+            <button id="cancel" class="text-button" type="button">
+              Cancel
+            </button>
+          </div>
+          <ul id="warnings" class="warnings" aria-label="Output guidance"></ul>
+          <section class="identity-preview" aria-labelledby="preview-heading">
+            <div class="section-heading">
+              <h2 id="preview-heading" tabindex="-1">See where it lands.</h2>
+              <label class="check"
+                ><input type="checkbox" id="surround" />Light
+                surroundings</label
+              >
+            </div>
+            <div class="surroundings" id="surroundings">
+              <div class="browser-strip">
+                <span class="browser-icon" data-image="favicon-16.png"></span
+                ><span id="tab-title">Night Signal</span
+                ><span class="tab-close" aria-hidden="true">×</span>
+              </div>
+              <div class="app-context">
+                <div class="app-stamp" data-image="icon-192.png"></div>
+                <div>
+                  <h3 id="context-title">Night Signal</h3>
+                  <p id="context-subtitle">Good company after dark.</p>
+                  <span class="context-label">App identity preview</span>
+                </div>
+              </div>
+              <div class="tiny-strip">
+                <div>
+                  <span data-image="favicon-16.png"></span
+                  ><small>16px tab</small>
+                </div>
+                <div>
+                  <span data-image="favicon-32.png"></span
+                  ><small>32px tab</small>
+                </div>
+                <div>
+                  <span data-image="favicon-48.png"></span
+                  ><small>48px tab</small>
+                </div>
+              </div>
+            </div>
+            <details id="tab-proof">
+              <summary>Inspect the 16px icon on both tabs</summary>
+              <div class="loupe">
+                <span data-image="favicon-16.png"></span>
+                <p id="loupe-count"></p>
+              </div>
+              <div class="tab-pair" aria-hidden="true">
+                <div>
+                  Light<span data-image="favicon-16.png"></span
+                  ><span data-image="favicon-16.png"></span>
+                </div>
+                <div>
+                  Dark<span data-image="favicon-16.png"></span
+                  ><span data-image="favicon-16.png"></span>
+                </div>
+              </div>
+              <p class="small">
+                The same PNG at actual size and 5×. Look for edges that
+                disappear against the tab.
+              </p>
+              <a href="#icon-fit">Adjust crop</a> ·
+              <a href="#icon-alpha">Adjust transparency</a>
+            </details>
+          </section>
+          <section class="install-preview" aria-labelledby="install-heading">
+            <h2 id="install-heading">At home on a phone.</h2>
+            <div class="icon-line">
+              <figure>
+                <div
+                  class="device-icon rounded"
+                  data-image="apple-touch-icon.png"
+                ></div>
+                <figcaption>Touch icon</figcaption>
+              </figure>
+              <figure>
+                <div class="device-icon" data-image="icon-192.png"></div>
+                <figcaption>Ordinary icon</figcaption>
+              </figure>
+              <figure>
+                <div
+                  class="device-icon circle"
+                  data-image="maskable-192.png"
+                ></div>
+                <figcaption>Round mask</figcaption>
+              </figure>
+              <figure>
+                <div
+                  class="device-icon squircle"
+                  data-image="maskable-512.png"
+                ></div>
+                <figcaption>Adaptive mask</figcaption>
+              </figure>
+            </div>
+            <details>
+              <summary>Inspect the maskable safe circle</summary>
+              <div class="safe-preview" data-image="maskable-512.png"></div>
+              <p class="small">
+                The dashed circle marks the central 80% diameter. Browsers may
+                crop outside it. These previews do not certify installation.
+              </p>
+            </details>
+          </section>
+          <section aria-labelledby="social-heading" class="social-preview">
+            <div class="section-heading">
+              <h2 id="social-heading">A link worth opening.</h2>
+              <span class="small">1200 × 630 PNG</span>
+            </div>
+            <div class="social-full" data-image="social-1200x630.png"></div>
+            <div class="feed-preview">
+              <div class="social-phone" data-image="social-1200x630.png"></div>
+              <p class="small">
+                Phone feed size · actual exported image. Native platform
+                rendering remains separate.
+              </p>
+            </div>
+          </section>
+          <section id="package" class="package" tabindex="-1">
+            <h2>Take the actual files.</h2>
+            <p>
+              Nine checked PNGs, a web manifest, HTML markup, reusable
+              configuration and installation notes. Original source bytes and
+              location metadata stay out.
+            </p>
+            <details id="install">
+              <summary>Get HTML for your site</summary>
+              <label
+                >Public page URL<input
+                  type="url"
+                  id="site-url"
+                  placeholder="https://example.com/music/"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="2000"
+              /></label>
+              <p class="small" id="site-note" role="status"></p>
+              <div id="site-output" hidden>
+                <p>For an offline check, save the HTML and open it in Link Check. These tags go alongside your existing page title.</p>
+                <label
+                  >Merge these tags into your page’s &lt;head&gt;<textarea
+                    id="site-html"
+                    readonly
+                    rows="6"
+                    spellcheck="false"
+                  ></textarea>
+                </label>
+                <div class="actions">
+                  <button id="site-copy">Copy HTML</button
+                  ><button class="secondary" id="site-save">
+                    Download site HTML tags
+                  </button>
+                </div>
+                <p class="small" role="status" id="site-result"></p>
+                <div id="site-verify">
+                  <a id="site-check" target="_blank" rel="noopener noreferrer"
+                    >Compare the published image in Link Check ↗</a
+                  >
+                  <p class="small">
+                    Link Check receives the two public addresses and the PNG
+                    fingerprint. Choose Inspect page there to check the live
+                    file.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <div id="asset-list"></div>
+            <details>
+              <summary>Inspect configuration and asset hashes</summary>
+              <pre tabindex="0" id="package-view"></pre>
+            </details>
+            <div class="actions">
+              <button id="export-bottom" disabled>Download one ZIP</button
+              ><button id="continue" class="secondary" disabled>
+                Continue into Composer
+              </button>
+            </div>
+            <p id="export-status" class="small" role="status"></p>
+            <p class="small">
+              Composer import is deliberate. Review the downloaded package there
+              before adopting branding. Existing drafts stay intact.
+            </p>
+            <a href="https://composer.loftwah.com/launch-kit/example/"
+              >Explore the fictional reference app</a
+            >
+            ·
+            <a href="https://share.loftwah.com/"
+              >Inspect a served page with Link Check</a
+            >
+          </section>
+        </div>
+      </div>
+    </main>
+    <div id="card-panel" hidden></div>
+    <main id="guide" hidden>
+      <div class="intro"><h1>Keep your work</h1>
+        <button type="button" id="resume-task">Back to editor</button>
+      </div>
+      <p>Switch tasks here without losing your edits. Save before closing the app or refreshing the page.</p>
+      <h2>Full package or icons?</h2>
+      <p>App icons saves eight PNGs. Full package adds the 1200 × 630 social image. Choose Full package for Composer. Open a saved kit to inspect its files or compare changes. Keep your original artwork to edit the crop again.</p>
+      <h2>Check the smallest icon</h2>
+      <p>Try a still PNG, JPEG or WebP up to 10 MiB, 16 megapixels and 8192 pixels per side. Inspect the 16px preview on light and dark backgrounds. If the subject disappears, choose a closer crop. Adaptive icons keep the whole image inside a safe circle on a solid background.</p>
+      <h2>Take a profile card to another device</h2>
+      <p>Choose Profile card and compare the five treatments. Save the PNG to share the finished picture. The card ZIP contains the picture and recipe. To edit it later, keep the original images too.</p>
+      <p>To move everything together, open <strong>Take the artwork to another device</strong> and confirm which originals to include. Keep that private ZIP safe. It is unencrypted. Choose <strong>Open saved card</strong> on the other device.</p>
+      <h2>Privacy and downloads</h2>
+      <p>The editor processes your artwork here. Saving a file in Oyster can prompt you for permission. Check your downloads before closing. Saving does not publish anything. The appearance settings can stay on this device.</p>
+      <h2>Keyboard and touch</h2>
+      <p>Use Tab to move between controls and the arrow keys to adjust a slider. Use the number fields for exact crops. Tap a file picker to choose a local image.</p>
+    </main>
+    <dialog id="replace-card" aria-labelledby="replace-title">
+      <form method="dialog">
+        <h2 id="replace-title">Replace your profile card?</h2>
+        <p>This opens the selected example. Save your current card first if you want to keep it.</p>
+        <button value="keep" autofocus>Keep editing</button>
+        <button value="replace" class="secondary">Open example</button>
+      </form>
+    </dialog>
+    <footer>
+      <p>
+        Launch Kit · browser-local processing ·
+        <a href="https://github.com/loftwah/app-composer-launch-kit"
+          >MIT source</a
+        >
+        · <a href="#guide">Help, privacy &amp; accessibility</a>
+      </p>
+      <p>
+        Night Signal is a fictional, reusable sample. It does not represent a
+        customer.
+      </p>
+    </footer>
+    <dialog
+      id="app-navigation"
+      aria-labelledby="app-navigation-title"
+      data-composer-home="https://composer.loftwah.com/"
+    >
+      <div class="dialog-heading">
+        <h2 id="app-navigation-title">Apps and shortcuts</h2>
+        <button type="button" data-close-apps autofocus>Close</button>
+      </div>
+      <label
+        >Find an app or task<input type="search" autocomplete="off"
+      /></label>
+      <p role="status" aria-live="polite"></p>
+      <ul>
+        <li data-destination>
+          <a href="https://showcase.loftwah.com/"
+            ><img
+              src="./brand/apps/linkarooie-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Linkarooie<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://guestbook.loftwah.com/"
+            ><img
+              src="./brand/apps/herethere-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Here / there<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://share.loftwah.com/"
+            ><img
+              src="./brand/apps/linkcheck-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Link Check<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ready.loftwah.com/"
+            ><img
+              src="./brand/apps/hello-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Hello World<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ai.loftwah.com/"
+            ><img
+              src="./brand/apps/carryforward-small-20261018.webp"
+              width="40"
+              height="40"
+              alt="" /><span>Carry / forward<small></small></span
+          ></a>
+        </li>
+        <li data-destination>
+          <a href="https://ldraw.loftwah.com/"
+            ><img
+              src="./brand/apps/ldraw-tile-c9c2339a1296-d2e0dc4b-r2-96.webp"
+              width="40"
+              height="40"
+              alt=""
+            /><span>LDraw<small>Editable diagrams</small></span></a
+          >
+        </li>
+      </ul>
+    </dialog>
+    <dialog id="saved-kit" aria-labelledby="saved-heading">
+      <div class="crop-heading">
+        <h2 id="saved-heading">Saved kit</h2>
+        <button id="saved-close" type="button" class="secondary" autofocus>
+          Close
+        </button>
+      </div>
+      <div class="saved-options">
+        <label>PNG to compare<select id="saved-output"></select></label>
+        <label
+          >Preview background<select id="saved-backdrop">
+            <option value="grid">Checkerboard</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select></label
+        >
+      </div>
+      <div class="saved-images">
+        <figure>
+          <figcaption>Saved</figcaption>
+          <div id="saved-image"></div>
+        </figure>
+        <figure id="current-figure">
+          <figcaption>In the editor</figcaption>
+          <div id="current-image"></div>
+        </figure>
+      </div>
+      <p id="saved-status" role="status"></p>
+      <details id="pixel-check" hidden>
+        <summary>Show where the pixels changed</summary>
+        <p role="status" id="pixel-count"></p>
+        <canvas
+          id="pixel-map"
+          role="img"
+          aria-label="Changed pixels"
+          aria-describedby="pixel-count"
+          hidden
+        ></canvas>
+      </details>
+      <div class="saved-actions">
+        <button type="button" id="saved-download">Download saved PNG</button>
+        <button
+          type="button"
+          class="secondary"
+          id="editor-changes"
+          aria-describedby="changes-note"
+        ></button>
+      </div>
+      <p id="changes-note" class="small">
+        The updates ZIP contains only changed PNGs from the editor. Download the
+        full package for settings, markup and the manifest.
+      </p>
+      <section id="saved-inspect" class="saved-edit" hidden>
+        <h3>Is the saved card live?</h3>
+        <p class="small">
+          Compare the social PNG from this ZIP with your published page. Link
+          Check receives the two public addresses and the saved PNG fingerprint.
+          Your artwork stays here.
+        </p>
+        <label
+          >Public page URL<input
+            id="saved-page"
+            type="url"
+            placeholder="https://example.com/music/"
+            autocomplete="off"
+            maxlength="2000"
+        /></label>
+        <p role="status" id="saved-page-status"></p>
+        <a id="saved-check" target="_blank" rel="noopener noreferrer" hidden
+          >Check the saved image in Link Check ↗</a
+        >
+      </section>
+      <section class="saved-edit">
+        <h3>Edit this kit</h3>
+        <p id="saved-help"></p>
+        <label id="original-label"
+          >Original image<input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            id="saved-original"
+        /></label>
+        <p id="original-status" role="status"></p>
+        <button type="button" id="saved-apply" class="secondary">
+          Replace editor settings
+        </button>
+      </section>
+    </dialog>
+    <dialog id="frame" aria-labelledby="frame-title">
+      <header class="crop-heading">
+        <h2 id="frame-title">Frame by hand</h2>
+        <button id="frame-cancel" class="secondary" autofocus>Cancel</button>
+      </header>
+      <div class="frame-layout">
+        <div>
+          <canvas
+            id="frame-art"
+            width="512"
+            height="512"
+            tabindex="0"
+            aria-label="Move artwork with the arrow keys"
+            aria-describedby="frame-guide"
+          ></canvas>
+          <p id="frame-guide" class="small">
+            Drag the artwork or use the arrow keys. Hold Shift for larger steps.
+          </p>
+        </div>
+        <div class="frame-tools">
+          <div class="frame-proof">
+            <span
+              ><canvas width="16" height="16"></canvas
+              ><canvas width="16" height="16"></canvas>Tabs</span
+            >
+            <span><canvas width="192" height="192"></canvas>App</span>
+            <span><canvas width="192" height="192"></canvas>Adaptive</span>
+          </div>
+          <label
+            >Zoom <output id="frame-percent" for="frame-zoom"></output
+            ><input id="frame-zoom" type="range" min="100" max="300"
+          /></label>
+          <label
+            >Icon margin <output id="frame-margin" for="frame-space"></output
+            ><input id="frame-space" type="range" min="0" max="40"
+          /></label>
+          <p class="small">
+            The crop also changes your share card. Adaptive icons keep the whole
+            image.
+          </p>
+        </div>
+      </div>
+      <footer class="crop-actions">
+        <button id="frame-undo" class="secondary" disabled>Undo</button
+        ><button id="frame-redo" class="secondary" disabled>Redo</button
+        ><button id="frame-centre" class="secondary">Centre</button
+        ><button id="frame-apply">Use crop</button>
+      </footer>
+    </dialog>
+    <dialog id="crop-dialog" aria-labelledby="crop-heading">
+      <div class="crop-heading">
+        <h2 id="crop-heading">Compare crops</h2>
+        <button id="crop-close" type="button" class="secondary" autofocus>
+          Close
+        </button>
+      </div>
+      <p id="crop-guide">
+        Check the 16px tab on both backgrounds. The round phone icon keeps the
+        whole image.
+      </p>
+      <div
+        id="crop-options"
+        role="radiogroup"
+        aria-labelledby="crop-heading"
+        aria-describedby="crop-guide"
+      ></div>
+      <div class="crop-actions">
+        <p role="status" id="crop-status"></p>
+        <button type="button" id="crop-apply" class="secondary" disabled>
+          Use in editor
+        </button>
+        <button type="button" id="crop-export" disabled>Download ZIP</button>
+      </div>
+    </dialog>
+    <noscript
+      ><p>
+        Launch Kit needs JavaScript to process images locally. No image
+        processing request is sent to a server.
+      </p></noscript
+    >
+  </body>
+</html>

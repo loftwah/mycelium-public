@@ -1,0 +1,41 @@
+const fs=require('fs'),esbuild=require('../legacy/node_modules/esbuild'),home=require('path').resolve('upstream'),browser=home+'/src/browser'
+const dir=require('path').resolve(process.argv[2]||'bundle')+'/';fs.mkdirSync(dir,{recursive:true})
+const extra=fs.readFileSync(home+'/src/miniapps/spin/App.astro','utf8').split('<script>')[1].split('</script>')[0].replaceAll('../../browser/','./')
+const actions=fs.readFileSync('actions.js','utf8')
+let html=fs.readFileSync('start.html','utf8')
+ .replace(/<div style="font:600 13px system-ui;text-align:center;padding:5px;background:#20242a;color:white">.*?<\/div>/,fs.readFileSync('controls.html','utf8'))
+ .replace('<script src="./bridge.js"></script>','<script src="./connect.js"></script>')
+ .replace('Anyone with the link to a spin can see the question and choices for 30 days.','Local draw. Save a series before leaving. Finished results include the question and all choices.')
+ .replace('You can send the link early so friends can compare it with the code they see after you finish.','Compare it with the code in your finished result.')
+if(!html.includes('id="checkpoint"'))throw Error('controls missing')
+fs.writeFileSync(dir+'index.html',html)
+fs.writeFileSync(dir+'connect.js','if(window!==window.top){const s=document.createElement("script");s.src="./bridge.js";document.head.append(s)}')
+esbuild.buildSync({entryPoints:['spin-local.ts'],bundle:true,format:'iife',platform:'browser',minify:true,outfile:dir+'local.js'})
+esbuild.build({stdin:{contents:extra,resolveDir:browser,loader:'ts'},bundle:true,format:'esm',platform:'browser',minify:true,metafile:true,outfile:dir+'wheel.js',plugins:[{name:'local-draw',setup(build){
+ build.onLoad({filter:/\/spin-art\.mjs$/},({path})=>{
+  const src=fs.readFileSync(path,'utf8')
+  const fixed=src.replace('/spin-brand/choices/','./spin-brand/choices/')
+  if(fixed===src)throw Error('Spin choice asset base changed')
+  return {contents:fixed,loader:'js'}
+ })
+ build.onLoad({filter:/\/spin\.mjs$/},({path})=>{
+ let src=fs.readFileSync(path,'utf8')
+ .replace("fetch('/api/spin'","window.localDraw('/api/spin'")
+ .replace(/^\s*history(?:\.replaceState|\[hasPreviousDraw).*;$/gm,'')
+ .replace(/  const key = id => 'composer-spin-owner:'[\s\S]+?  let animating;/,'  const reduced=matchMedia("(prefers-reduced-motion: reduce)"); let session; let animating;')
+ .replace(/.*localStorage\..*key\(.*\n/g,'')
+ .replace(/    rememberDraw\(next\);[\s\S]+?setKept\(.+;/,'')
+ .replace('    session = next;','    session = next; localUpdate(next);')
+ .replace('    if (playing) return;\n    playing = true;', '    if (playing || transferring || modal.open) return;\n    playing = true; syncTransfer();')
+ .replace('      playing = false;','      playing = false; syncTransfer();')
+ .replace('  if (example) {\n    showResult(',actions+'  if (example) {\n    showResult(')
+ // A website reload would leave the Oyster app. Use the same new draw path as the wheel.
+ const replay=src.indexOf("get('spin-again').addEventListener('click'")
+ const redirect=src.indexOf('if(slots && !quick){',replay)
+ const launch=src.indexOf('armSound();',redirect)
+ if(replay<0||redirect-replay>100||redirect<0||launch<0||!src.slice(redirect,launch).includes('location.assign('))throw Error('Replay contract changed')
+ src=src.slice(0,redirect)+src.slice(launch)
+ if(!src.includes('const saveLocal')||!src.includes('transferring || modal.open')||src.includes('rememberDraw('))throw Error('missing hook')
+ return {contents:src,loader:'js'}
+ })
+}}]}).then(r=>{if(process.env.META)fs.writeFileSync(process.env.META,JSON.stringify(Object.keys(r.metafile.inputs))) }).catch(e=>{console.error(e.message);process.exitCode=1})

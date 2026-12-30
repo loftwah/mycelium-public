@@ -1,0 +1,181 @@
+# Change history
+
+172 source commits from 29–30 December 2026. Times are in Melbourne. The short identifiers refer to the original history. This public snapshot has a separate history to keep unreleased assets out of Git. The subjects describe work attempted, including changes later corrected.
+
+## 29 December 2026
+
+- 14:47:29 · ed5e98168 · Preserve eleven independently buildable private Oyster applications and portable checks
+- 14:49:04 · e3d1db7de · Check app identities, lockfiles and portable journeys on every change
+- 14:53:21 · 19b17c135 · Ship portable projects, scoped agent handoffs and tested mobile controls
+- 14:55:57 · 57906f004 · Merge pull request 1 from loftwah/delivery
+- 16:32:12 · a293e05f0 · Exercise local Oyster releases, scoped MCP handoffs and an independent Stage Relay remix
+- 16:33:12 · 90f4fd797 · Run a live line-up with next-two cues, reversible edits and opt-in tab recovery in Spin Draw 0.4
+- 16:38:11 · 3fa09c538 · Give the private collection distinct instrument keys, tasks and opt-in shortcuts
+- 16:38:18 · 6c13197b5 · Improve timing, credit handoff, creative packs and offline checks across ten private apps
+- 16:38:41 · 1ec4dcd0c · Declare Stage Relay’s launcher icon and guard trial permission changes
+- 16:39:49 · e1f11ccb9 · Identify each installed app with a native launcher icon and enable keyboard scrolling in Launch Kit
+- 16:40:30 · cdd04b9ce · Strip browser-added EXIF and text chunks before hashing Launch Kit PNGs
+- 16:40:36 · f918918f8 · Mark metadata-clean Launch Kit packages as 0.2.2
+- 16:42:20 · 6a35283ec · Choose the Apps menu item even when the same window is open
+- 16:42:48 · 90bfb552c · Check installation permissions and destination guards in CI
+- 16:45:18 · f5f753a01 · Save Spin Draw through the Fungi host and explain blocked tab recovery beside the controls
+- 16:48:03 · 982221ee5 · Show how to run an open mic and find the isolated installation guide
+- 16:49:40 · 4a94a7a49 · Use native Fungi downloads for Stage Relay and verify saved files on both Apps
+- 16:58:19 · f89d4fad6 · Build isolated Oyster 0.25 releases from pinned SDK and committed App sources
+- 17:00:47 · 52dfaf486 · Merge pull request 2 from loftwah/round-three
+- 17:21:13 · dc888e0d6 · Keep Top Nine’s PNG save inside the host’s user gesture
+- 17:24:19 · ca82f3358 · Preserve board exports and newer edits if the PNG encoder fails
+- 17:26:41 · 15cd671a7 · Merge pull request 3 from loftwah/top-nine-save
+- 17:42:25 · dfa63794f · Test Top Nine export recovery and explain the host handoff (13)
+- 17:49:24 · 4f6e394d7 · Compare the three ports with pinned upstream tests and round-trip Migration Map exports (14)
+- 17:59:00 · bcbfea749 · Switch between eight icons and a full launch package without leaving the installed App (15)
+- 18:12:35 · 472e645be · Separate source tests from the SDK and update both Oyster build lines (17)
+- 18:18:50 · 94863370c · Withhold rejected image URLs, queries and fragments in Link Check results (18)
+- 18:30:42 · 80f9b2de1 · Keep Launch Kit profile cards and help inside Oyster (19)
+- 18:34:25 · 72fb400e4 · Keep the active Launch Kit editor and draft when an example retries (20)
+- 18:47:35 · 9da045ee6 · Dock Drop · Review each landing and take a run home (21)
+- 19:00:06 · ac30ec114 · Rebuild both private Oyster distributions from their downloaded sources (22)
+- 19:03:05 · 242176f4a · Confirm the exact trial key is revoked and recover from a failed response (24)
+- 19:06:51 · d72af3094 · Verify the current Stage Relay archives alongside the unchanged collection (23)
+- 19:36:02 · a48cc6075 · Reproduce the Spin Draw Team editor source from the private checkout (25)
+- 19:51:34 · de1a30ac4 · Show the saved turn and let the next host copy a complete ticket (26)
+- 20:31:41 · fe3a4f098 · Prepare checked source inventories for all eleven Team Apps (27)
+- 21:17:18 · 73f19d23d · Explain the managed app through a real host handoff (28)
+- 22:22:30 · 20479bf79 · Replay the eight managed App handoffs in CI and document host actions (30)
+- 22:27:10 · 880d1f9d2 · Recover brackets using saved results or a portable list of picks (32)
+- 22:48:03 · c87c44f74 · Verify private 3.6 on both Oyster versions and share a resumable quarter-final (33)
+- 22:49:04 · 1bb452ecb · Open Stage Relay beside the collection and check both handoffs from the ZIP (34)
+- 22:57:12 · 18b63c64f · Verify private 3.6.1 with the remix and collection extracted together (35)
+
+## 30 December 2026
+
+- 00:34:16 · 4c48e500f · Track all five Maestro products separately from the eleven selected apps and flag omissions (43)
+- 00:54:13 · a512d741f · Recover Spin, Share, Linkarooie, LDraw and Paperwork across two Oyster generations (42)
+- 01:00:21 · b37c1b299 · Keep Play again inside Spin and resolve the original artwork from the app bundle (36)
+- 01:12:39 · 10637be84 · Save Spin series by Oyster member, reject stale turns and scope finished result reads (36, 41)
+- 01:15:05 · 77e2c99c4 · Pin each Oyster build to its own locked Zod version (42)
+- 01:26:00 · 0ad39b06e · Give Share an owner-reviewed private library, member lists and enforceable withdrawal (37)
+- 01:38:21 · b0e44d1b4 · Carry a reviewed Share artwork board into Spin wheel and slots (36, 37)
+- 01:52:19 · 33c3a189a · Keep Linkarooie member collections private until the author shares a snapshot (40)
+- 02:00:45 · 14da5b0bc · Check editable LDraw recovery with bound connectors and an embedded PNG (38)
+- 02:06:28 · 9ef3b27a2 · Keep Paperwork fonts available when a loaded tab loses the network (39)
+- 02:14:41 · baa8224e5 · Exercise all four Paperwork pages and compare rendered exports by engine (39)
+- 02:21:25 · ce4edfd9f · Compare any two Share artworks without changing the Spin draw order (37)
+- 02:33:11 · 5be2afcfa · Restore the SP-16 studio and Quick Pads library inside Spin (36)
+- 02:42:33 · 1cb14d729 · Correct Play Along tempo and test MIDI and portable kits in Spin (36)
+- 02:54:54 · 232652978 · Restore opt-in LDraw member drafts and previous versions after reload (38)
+- 03:05:34 · 646195edc · Restore named Share shortlists, picks and private review notes (37)
+- 03:14:49 · 4beddaaf6 · Export credited contact sheets from verified Share previews (37)
+- 03:21:10 · 5d4bd9ce7 · Prevent Spin from crediting a different poster with the same title on restore (36)
+- 03:33:09 · 797dc5f10 · Carry Linkarooie portrait, banner and social preview through member snapshots and backups (40)
+- 03:45:12 · 78fc81b7c · Wait for Paperwork save confirmation and preview the print PDF inside Oyster (39)
+- 03:49:04 · ea7f36f53 · Exercise the visible Paperwork history controls at phone width (39)
+- 03:57:45 · b886cd0af · Confirm LDraw downloads and embed Excalifont for offline SVG export (38)
+- 04:01:48 · 1c89e75fd · Reject unreviewed LDraw input before packing and pin the scrubbed releases (42)
+- 04:11:52 · 6cec68b69 · Carry Share references through private Spin series and choose rounds in either mode (36, 37)
+- 04:22:43 · 9e29b72d3 · Verify live artwork again before saving private Share contact sheets (37)
+- 04:31:44 · 1cf32a45e · Bring all six Maestro campaign kits and channel checks into Share (37)
+- 04:36:31 · 250780b3f · Match both registered campaign links and restore caption editing, calendar export and X totals (37)
+- 04:46:59 · 7f8a55ac1 · Make Linkarooie profile cards and reopen verified Launch Kit ZIPs (40, 45)
+- 04:50:17 · de02f7585 · Wait for the installed Launch Kit editor before testing profile file transfer (45)
+- 04:57:25 · 8c0659b89 · Keep Launch Kit task buttons disabled until they can accept the first click (45)
+- 04:59:32 · 692312631 · Exercise delayed navigation and build both Launch Kit targets on Linux (45)
+- 05:01:52 · 17c7beacf · Pin 3.6.2 recovery archives with Launch Kit first-click coverage (42, 45)
+- 05:15:51 · b95100a1a · Keep selected member draws across screens with expiry and live results (36, 41)
+- 05:30:05 · 945d9a32c · Recover Share campaign drafts and verify original artwork downloads (37, 41)
+- 05:32:49 · 962d7bb56 · Require the six additional campaign assets during Share recovery (42)
+- 05:40:30 · 7157c0832 · Keep editable Spin wheels in a portable collection when installed storage is denied (36)
+- 05:49:41 · 6ffc618d0 · Recover unfinished Spin wheels and opt-in editor preferences from local files (36)
+- 05:56:54 · e28bb53e7 · Use six verified campaign originals in Share gallery and contact sheets (37)
+- 06:08:18 · db9b3e371 · Restore and verify 166 additional Share originals through owner-only archive writes
+- 06:16:14 · ba400b5af · Preview and save 113 checked alternate formats on 59 Share records
+- 06:24:00 · 62a35b8a1 · Recover interrupted Share reads without changing the selected image
+- 06:31:19 · 9605e8e04 · Save private Spin wheels and unfinished drafts across browsers with explicit member consent
+- 06:38:29 · 4f2509e30 · Recover an opt-in Spin draft after closing the editor and stop stale autosaves
+- 06:45:51 · 6b32fef3e · Pace Linkarooie card exports after reproducing a missing browser download (40)
+- 06:55:51 · 16dee41ed · Show page one when scrolling back to a short Paperwork cover (39)
+- 07:05:49 · e6908f0dc · Keep optional Share references with a member's Spin draw and restore credits across screens (36 37)
+- 07:06:06 · ac1fa5dba · Target only the test shortcut when checking Forget
+- 07:17:59 · 9c36a6510 · Recover available artwork from a stale Share shortlist without changing the original (37)
+- 07:26:38 · 99a245618 · Check Spin's saved score after an interrupted turn before accepting another action (36)
+- 07:44:01 · 61e87090a · Recover the same Spin draw after losing the creation reply (36)
+- 07:57:31 · 72a11889b · Return winner cards, captions and explicit full records to the Spin stage (36)
+- 08:09:33 · cb89e09e6 · Let organisers clear a team draw when Oyster denies browser storage (36)
+- 08:25:45 · d757c3881 · Keep Spin on its installed stage when switching wheels and restore missing artwork (36)
+- 08:37:48 · 5a04639a2 · Keep Share shuffle inside Oyster, preserve random pages and restore compact view (37)
+- 13:03:04 · 99c5c5371 · Restore the original Share layout and carry a shuffled view across sessions (37)
+- 13:23:50 · 6bd738cba · Let members send and moderate postcards in Linkarooie (40, 57)
+- 13:39:51 · 9a51c8028 · Build from Maestro’s Top Nine editor and compare decoded exports (48)
+- 13:50:54 · c2386261b · Restore the Here / there postcard editor and transfer full PNGs under member review (40, 57)
+- 14:03:49 · b1f6c2e16 · Preserve SP-16 saves with explicit member opt-in and protect against stale writes (36)
+- 14:11:58 · 0d45e1fb9 · Restore private Share reactions, Liked artwork and original Find similar ranking (37)
+- 14:14:43 · 080637aa9 · Restore the original Share private feedback form, ratings and revision-specific notes (37)
+- 14:17:52 · 49ce6cdbe · Keep Maestro similarity order on first render and verify ranking against original pagination (37)
+- 14:21:09 · 3c656b94e · Keep large LDraw scenes and their previous save across interrupted transfers (38)
+- 14:32:45 · e785a4d48 · Restore original Paperwork examples and help and prepare the PDF reader before disconnect (39)
+- 14:42:51 · f1b2e5030 · Rebuild all five private app projects with the standard Fungi CLI and verify exact artifacts (42)
+- 14:49:14 · edeb965e3 · Match Guestbook collection limits and pause full Linkarooie submissions (40, 57)
+- 14:53:39 · 7cee05521 · Restore Guestbook owner deletion, revoke image reads and free one place (40, 57)
+- 14:57:21 · 156a5479c · Recover member postcard receipts after an interrupted reply without duplicate submissions (40, 57)
+- 15:03:33 · 5e8872865 · Restore Maestro Share gallery recovery actions, removable filters and subject navigation (37)
+- 15:08:55 · 19492f15b · Recover explicitly kept Spin draws when the first reply is lost (36)
+- 15:17:15 · e5c68309f · Restore owner curation, featured order and shared gallery tags in Share (37)
+- 15:21:55 · 6dcc9e014 · Validate LDraw connector targets and decode embedded images before replacing a scene (38)
+- 15:23:31 · febe8acaf · Verify offline import recovery with a touch text edit as well as a mouse drawing (38)
+- 15:31:30 · c05e814c2 · Bring back Spin artwork choices, comparison and winner links with verified Share IDs (36, 37)
+- 15:34:30 · 760af17cd · Regenerate the exact Share gallery and 234 static assets from original sources (42)
+- 15:47:04 · bc11368e4 · Restore verified Woodhouse thumbnails in the Share gallery and board (37)
+- 15:48:33 · a3f6e0f5d · Compare both restored board images against source bytes on desktop and touch (37)
+- 15:55:06 · 9ef2ee02a · Carry verified Share pictures into Spin draws and local series saves (36, 37)
+- 16:09:58 · 3c694fec2 · Open Share boards in Spin through Fungi and restore pictures on member draws (36, 37)
+- 16:21:19 · f9da0336f · Return winners and comparisons to Share and carry over Maestro focus and caption controls (36, 37)
+- 16:31:41 · 2a0abee66 · Build Share post kits from verified originals and preserve Maestro briefs (37)
+- 16:33:58 · 122218ac0 · Preserve the tested Maestro live kit route for private review (37)
+- 16:42:05 · e6156f0e8 · Restore Maestro crop formats and verified image sharing in Share (37)
+- 16:46:36 · 123ceb4ed · Use Maestro colour study and restore revision-bound swatches in Share (37)
+- 16:48:05 · db36b9224 · Bind Spin and Share to assigned Team identities and verify both releases (41)
+- 16:51:08 · 03dfdde71 · Compare LDraw recovery and personal library storage against the installed frame (38)
+- 16:57:12 · 60e2c2a24 · Restore LDraw personal libraries without duplicating built-in blocks (38)
+- 17:07:43 · 5bc6b2afb · Keep Top Nine result and caption links usable outside the installed editor (48)
+- 17:18:41 · 1419f9050 · Restore Spin draft sharing, full artwork, QR stories and preset replay (36)
+- 17:26:52 · b16e58cb9 · Restore Spin result posters, replay recording, captions and draw code checks (36)
+- 17:33:43 · 8301e00a7 · Show Paperwork print refusals and keep the guide playable offline after opening (39)
+- 17:43:05 · dccec73ed · Compare concurrent Linkarooie drafts without losing edits or repeating saves (40)
+- 17:48:15 · 2135d79ed · Restore Linkarooie reader navigation, filtered counts and member theme preference (40)
+- 17:53:30 · adb125c2c · Restore Linkarooie postcard drafts and separate guestbook listing from featuring (40)
+- 17:54:54 · 3e2d68b13 · Check portable drafts in the original Guestbook editor in both directions (40)
+- 18:02:14 · 070a7d1e8 · Let Spin members watch saved draws and replay verified results without taking a turn (36)
+- 18:12:34 · f8aa3b13a · Restore exact Share previews once for member crops and colour studies (37)
+- 18:20:06 · 53eb84554 · Resolve reviewed Top Nine artwork offline and cancel stale finder searches (48)
+- 18:27:06 · bc414b0c7 · Preserve both LDraw saves when clearing an interrupted upload (38)
+- 18:32:33 · bc3f77e23 · Let Spin spectators scan temporary access for live and finished draws (36)
+- 18:39:26 · 02f83ca62 · Open Maestro artwork and board links in Share without replacing existing picks (37)
+- 18:47:27 · 4039c7d87 · Recheck live artwork when Share reopens and clear withdrawn picks (37)
+- 18:54:37 · d29620f59 · Open Share on Maestro artwork and keep private library tools reachable (37)
+- 19:02:44 · a1abd6dc3 · Restore Share gallery bookmarks, direct links and continuous browsing (37)
+- 19:11:07 · d64511766 · Open Maestro wheel and slots invitations in the Spin editor with preview and undo (36)
+- 19:18:45 · 7a3e762e8 · Keep Share artwork identity through Spin invitations, undo and winner return (36, 37)
+- 19:26:34 · 6533a58ae · Open published Linkarooie destinations while preserving address previews (40)
+- 19:30:16 · 3f7518b4a · Rebuild all five Git bundles and compare clean Linux projects to recovery (42)
+- 19:34:29 · 8af0ed56d · Keep Spin invitation assets separate from the pinned Share modules (42)
+- 19:36:53 · 407327256 · Exercise nine picture slots and original archive exchanges with touch input (48)
+- 19:48:05 · b07ffb4d1 · Exercise all five saved examples and Linkarooie recovery on clean Oyster (42)
+- 19:59:39 · cb3f3efa6 · Check restored Share pictures and the desktop Spin return on Oyster 0.105 (37 42)
+- 20:09:05 · 1241dacb4 · Preserve the public Share selection across standalone desktop sign-in (41)
+- 20:16:15 · 5157c7e67 · Recover and verify Share campaign downloads on the current stock host (37, 42)
+- 20:23:08 · 312c05aff · Keep Spin's first account save private until every SP-16 record is ready (36)
+- 20:34:34 · 5287ba4aa · Identify unavailable picks in Spin and repair one verified Share preview (36, 37)
+- 20:47:22 · de6ecede7 · Restore verified Woodhouse originals in Share for downloads and post kits (37)
+- 20:58:42 · 40778c767 · Confirm LDraw saves after a lost reply without rotating the previous draft (38)
+- 21:12:09 · 101724411 · Carry the selected Share artwork and revision to Studio Image Tools (37)
+- 21:20:28 · 3e3eec7a4 · Keep the selected Share artwork through Calendar, campaign kits and preview links (37)
+- 21:30:43 · 201f73671 · Accept Maestro Edit a copy and Remix links in Spin’s invitation review (36)
+- 21:46:10 · 819fc492d · Wait for Spin export confirmation and retain the Story for retry (36)
+- 22:00:06 · a6e73e0a0 · Save original Spin covers without navigating away from drafts (36)
+- 22:09:09 · d86276e00 · Restore Share draw and verifiable records for stopped Spin sessions (36)
+- 22:14:40 · 165074556 · Restore revision-matched Clef reviews in Share artwork details (37)
+- 22:28:34 · 66f09aa31 · Restore Share artwork navigation, source kits, formats and earlier versions (37)
+- 22:38:02 · 2af7c0e4d · Open published Linkarooie profiles from host requests and verify sign-in, edits and withdrawal on the…
+- 22:43:43 · 37c3f49e7 · Share published Linkarooie profiles on configured desktops and test copied URLs through withdrawal
+- 22:52:15 · c49bfc534 · Restore the Top Nine palette, explain blocked catalogues and verify mouse input on both Oyster hosts
+- 23:02:31 · b4046e35b · Keep Spin directory choices, Triple spark and eight recorded draws in the installed app

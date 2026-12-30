@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  color: inherit;
+  --color-surface: #8882;
+  --color-muted: inherit;
+  --color-foreground: currentColor;
+  --color-accent: #f05224;
+  --color-border: #8887;
+  --color-control-border: #8887;
+  --color-background: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  min-height: 44px;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover {
+  background: var(--color-surface);
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+input,
+textarea {
+  width: 100%;
+  display: block;
+}
+.desk-title h1 {
+  font-family: Space, system-ui;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.desk-title,
+.work,
+.bench {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.swatch .hex {
+  font-size: clamp(0.58rem, 2.55vw, 0.84rem);
+  white-space: nowrap;
+}
+.chip b {
+  color: #202124;
+}
+[data-restore] {
+  margin-top: 1.5rem;
+}
+[data-restore] summary {
+  padding-block: 12px;
+}
+[data-restore] button {
+  margin-top: 8px;
+}
+@media (max-width: 420px) {
+  .swatch .hex {
+    font-size: 2.45vw;
+  }
+}

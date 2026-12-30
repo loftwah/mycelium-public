@@ -1,0 +1,353 @@
+header nav {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+header nav a {
+  font-size: 13px;
+}
+header nav [aria-current] {
+  color: var(--ink);
+}
+.profile-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  align-items: start;
+  padding-top: 30px;
+}
+.live-preview {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+.profile-controls {
+  min-width: 0;
+}
+.profile-controls form {
+  display: block;
+}
+.profile-controls fieldset:first-child {
+  padding-top: 0;
+}
+.profile-controls legend {
+  float: none;
+  font-size: 1.0625rem;
+  margin-bottom: 16px;
+}
+.profile-controls fieldset {
+  min-inline-size: 0;
+  padding-block: 24px;
+}
+.profile-controls label,
+#recipe-status {
+  font-size: 0.8125rem;
+}
+.profile-controls .file-button {
+  font-size: 1rem;
+  text-align: center;
+}
+.profile-controls .colours {
+  flex-wrap: wrap;
+}
+.profile-controls .colours label {
+  flex-basis: 5em;
+}
+#profile-controls input[type="file"] {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-width: 0;
+}
+#profile-controls input[type="file"]::file-selector-button {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+}
+@supports selector(::file-selector-button) {
+  #profile-controls input[type="file"] {
+    color: transparent;
+    padding: 0;
+  }
+  #profile-controls input[type="file"]::file-selector-button {
+    width: 100%;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+}
+#portrait-info,
+#banner-info {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+#preset-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.preset {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 14px;
+  text-align: left;
+  padding: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.preset[aria-pressed="true"] {
+  border-color: var(--signal);
+  outline: 1px solid var(--signal);
+}
+.preset img {
+  width: 86px;
+  aspect-ratio: 1200/630;
+  object-fit: cover;
+}
+.preset strong {
+  display: block;
+  font-size: 14px;
+}
+.preset small {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+#preview {
+  min-height: 120px;
+}
+#feed {
+  width: min(300px, 100%);
+  margin-top: 20px;
+}
+#comparisons {
+  display: grid;
+  gap: 14px;
+}
+.comparison {
+  display: block;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 0 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+.comparison img {
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+}
+.comparison span {
+  padding: 10px;
+}
+.finished,
+.publication-help {
+  margin-top: 56px;
+  padding-top: 32px;
+}
+.finished > p,
+.publication-help p {
+  max-width: 72ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.example-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.example {
+  display: block;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+.example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+}
+.example span {
+  font-size: 14px;
+}
+#return {
+  display: inline-flex;
+  padding-block: 16px;
+}
+#return[hidden] {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .profile-workspace {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+  }
+  .live-preview {
+    top: 12px;
+  }
+}
+@media (max-width: 730px) {
+  header {
+    align-items: start;
+    gap: 20px;
+  }
+  header nav {
+    justify-content: end;
+    gap: 12px;
+    max-width: 190px;
+  }
+  header nav a {
+    font-size: 12px;
+  }
+  .profile-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .live-preview {
+    position: static;
+    width: 100%;
+  }
+  .profile-controls {
+    width: 100%;
+  }
+  .live-preview .actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    padding-block: 12px;
+    z-index: 2;
+  }
+  .live-preview .actions > * {
+    width: auto;
+    flex: 1 1 5rem;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 0.75rem;
+    padding-inline: 10px;
+    overflow-wrap: anywhere;
+  }
+  .example-gallery {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .example-gallery img {
+    max-width: 600px;
+  }
+  #preset-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .preset {
+    display: block;
+  }
+  .preset img {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+
+#artwork-help,
+#recipe-status,
+.profile-controls label,
+#profile-controls :is(input, textarea, select) {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.profile-controls :is(button, legend, summary, .file-button),
+.live-preview :is(button, summary, p) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#profile-controls input[type="range"] {
+  min-height: 44px;
+}
+#profile-controls [aria-invalid="true"] {
+  border-color: var(--signal-text);
+}
+#profile-controls label:has([aria-invalid="true"]) + p,
+.profile-controls .file-button:has([aria-invalid="true"]) + p {
+  color: var(--signal-text);
+}
+.preview-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#preview-title {
+  scroll-margin-top: 2rem;
+}
+.profile-workspace summary {
+  font-size: 1rem;
+  line-height: 1.4;
+  min-height: 44px;
+}
+
+.open-card {
+  margin-bottom: 1.5rem;
+}
+.open-card .file-button {
+  width: 100%;
+}
+.open-card p {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  margin: 0.65rem 0 0;
+}
+#recipe-help {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+#recipe-status:empty {
+  margin: 0;
+}
+#recover[hidden],
+#add-original[hidden],
+#card-actions[hidden] {
+  display: none;
+}
+.open-card:has([aria-invalid="true"]) #recipe-status {
+  color: var(--signal-text);
+}
+
+.live-preview:has(#card-actions[hidden]) #recover:not([hidden]) {
+  background: var(--signal);
+  color: var(--on-signal);
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+}
+#add-original {
+  margin-top: 0;
+}
+
+.project-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 12px;
+  cursor: pointer;
+}
+.project-consent input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 1px 0 0;
+}
+#private-project button {
+  width: 100%;
+}
+#private-project .small {
+  overflow-wrap: anywhere;
+}

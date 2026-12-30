@@ -1,0 +1,8 @@
+Night ferry vs Bike ride → Bike ride
+Rooftop gig vs Film club → Film club
+Beach picnic vs Moon camp → Moon camp
+River stage vs Karaoke → River stage
+Bike ride vs Film club → Film club
+Moon camp vs River stage → River stage
+Film club vs River stage → River stage
+Winner — River stage

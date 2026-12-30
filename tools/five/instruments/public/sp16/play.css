@@ -1,0 +1,760 @@
+/* A single inset for the pads, with raised rubber edges and a separate
+   white cue light so selection, guidance and a real strike look different. */
+#sp16 {
+  background-image: linear-gradient(
+    175deg,
+    #ffffff0e,
+    transparent 30%,
+    #0001 85%,
+    #0003
+  );
+}
+#sp16 #sp-pads {
+  box-shadow:
+    inset 0 3px 6px #0009,
+    0 1px #fff4;
+}
+#sp16 #sp-pads button:not(.hit) {
+  background:
+    radial-gradient(ellipse at 50% 15%, #fff2, transparent 70%),
+    linear-gradient(180deg, #fff1, transparent 58%, #0001), var(--rubber);
+  box-shadow:
+    inset 0 2px #fff7,
+    inset 0 -4px #0002,
+    0 3px 2px #000a;
+}
+#sp16 #sp-pads button.guide {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  box-shadow:
+    inset 0 0 24px white,
+    0 0 8px #ffffffb0;
+}
+#sp16 #sp-pads button.hit {
+  box-shadow:
+    inset 0 3px 7px #0003,
+    0 0 10px #8dfaf2a6;
+}
+#sp16 #sp-pads button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+#sp16 [data-do="record"][aria-pressed="true"],
+#sp16 [data-do="overdub"][aria-pressed="true"] {
+  background: #b5212b;
+  color: white;
+  box-shadow:
+    0 0 8px #ff634899,
+    inset 0 1px #fff5;
+}
+#sp16 .sp-matrix-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin: 0 -4px;
+  padding: 4px;
+  background: #111317;
+  border-radius: 6px;
+}
+#sp16 .sp-matrix,
+#sp16 .sp-drill {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 68px repeat(16, minmax(0, 1fr));
+  gap: 2px;
+  color: #f2f2f2;
+  text-align: center;
+  font:
+    600 11px/24px ui-monospace,
+    monospace;
+}
+#sp16 .sp-matrix {
+  min-width: 424px;
+}
+#sp16 .sp-matrix span {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #111317;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-left: 4px;
+}
+#sp16 #sp-matrix button[data-cell] {
+  min-height: 24px;
+  border-radius: 3px;
+  border: 1px solid #0b0f13;
+  padding: 0;
+  background: #32373c;
+  box-shadow: inset 0 1px #fff2;
+  scroll-margin: 4px 4px 4px 72px;
+}
+#sp16 #sp-matrix button[data-cell]:nth-child(17n + 2),
+#sp16 #sp-matrix button[data-cell]:nth-child(17n + 6),
+#sp16 #sp-matrix button[data-cell]:nth-child(17n + 10),
+#sp16 #sp-matrix button[data-cell]:nth-child(17n + 14) {
+  border-left-color: #bac0ca;
+}
+#sp16 #sp-matrix button[data-cell][aria-pressed="true"] {
+  background: linear-gradient(to top, var(--rubber) var(--vel), #776055 0);
+}
+#sp16 #sp-matrix button[data-cell].marked {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 4px #172a39;
+}
+#sp16 .sp-drill {
+  grid-template-columns: 20px repeat(16, minmax(0, 1fr));
+  background: #111317;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 15px;
+}
+#sp16 .sp-drill span {
+  background: #2d3339;
+  border-radius: 3px;
+}
+#sp16 .sp-drill .x,
+#sp16 .sp-drill .g {
+  color: #ffaf80;
+}
+#sp16 .sp-drill .now,
+#sp16 .sp-matrix .now {
+  background: #95eee8;
+  color: #121417;
+}
+#sp16 .sp-feedback {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+  border-radius: 5px;
+  background: #071f22;
+  color: var(--led);
+  padding: 12px;
+  font:
+    600 13px/1.4 ui-monospace,
+    monospace;
+}
+#sp16 .sp-deviation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#sp16 .sp-deviation meter {
+  flex: auto;
+  accent-color: #ffaf80;
+}
+#sp16 .sp-feedback output {
+  color: #ffcf89;
+}
+#sp16 [data-page="practice"] p,
+#sp16 [data-page="grid"] p {
+  font-size: 13px;
+  font-weight: 500;
+}
+#sp16 #sp-task,
+#sp16 #sp-best {
+  font-weight: 700;
+}
+@media (max-width: 820px), (pointer: coarse) {
+  #sp16 .sp-matrix {
+    min-width: 620px;
+    line-height: 33px;
+  }
+  #sp16 #sp-matrix button[data-cell] {
+    min-height: 33px;
+  }
+}
+@media (min-width: 821px) and (max-width: 980px) {
+  #sp16 .sp-head {
+    gap: 4px;
+  }
+  #sp16 .sp-head button {
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+  #sp16 .sp-head > b {
+    font-size: 18px;
+  }
+}
+@media (min-width: 821px) and (max-height: 800px) {
+  #sp16:not(.stream, .compact) .sp-head {
+    margin-bottom: 8px;
+  }
+  #sp16:not(.stream, .compact) .sp-body {
+    padding-top: 8px;
+  }
+  #sp16:not(.stream, .compact) > .sp-row {
+    margin-bottom: 7px;
+  }
+}
+/* Portrait stage. Keep the live faders and transport above the pads.
+   The second bank and editors follow them in the same scroll area. */
+@media (max-width: 820px) and (min-height: 491px), (max-width: 659px) {
+  #sp16[open]:not(.compact, .stream) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px 4px;
+    padding: 8px;
+    align-content: start;
+  }
+  #sp16:not(.compact, .stream)
+    :is(.sp-head, .sp-body, .sp-body > section:first-child),
+  #sp16:not(.compact, .stream) > .sp-row {
+    display: contents;
+  }
+  #sp16:not(.compact, .stream) .sp-head > b {
+    grid-column: span 8;
+    align-self: center;
+    font-size: clamp(16px, 5vw, 22px);
+  }
+  #sp16:not(.compact, .stream) .sp-head button {
+    order: 6;
+    grid-column: span 4;
+    font-size: 12px;
+  }
+  #sp16:not(.compact, .stream) .sp-head [data-do="hide"] {
+    order: 0;
+    grid-column: span 4;
+  }
+  #sp16:not(.compact, .stream)
+    :is(
+      .sp-top,
+      .sp-mix,
+      #sp-pads,
+      .sp-body > section:first-child > .sp-row,
+      .sp-body > section:nth-child(2),
+      #sp-msg
+    ) {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  #sp16:not(.compact, .stream) .sp-top {
+    order: 1;
+  }
+  #sp16:not(.compact, .stream) .sp-mix {
+    order: 2;
+  }
+  #sp16:not(.compact, .stream) > .sp-row button {
+    grid-column: span 3;
+    order: 7;
+    padding: 4px 2px;
+    font-size: 12px;
+  }
+  #sp16:not(.compact, .stream)
+    > .sp-row
+    :is(
+      [data-do="play"],
+      [data-do="stop"],
+      [data-do="record"],
+      [data-do="talk"]
+    ) {
+    order: 3;
+  }
+  #sp16:not(.compact, .stream) #sp-pads {
+    order: 4;
+    gap: 6px;
+    padding: 7px;
+  }
+  #sp16:not(.compact, .stream) #sp-pads button {
+    height: clamp(47px, min(19vw, 9dvh), 98px);
+    padding: 4px;
+  }
+  #sp16:not(.compact, .stream) .sp-body > section:first-child > .sp-row {
+    order: 8;
+  }
+  #sp16:not(.compact, .stream)
+    .sp-body
+    > section:first-child
+    > .sp-row:first-child {
+    order: 5;
+  }
+  #sp16:not(.compact, .stream) .sp-body > section:nth-child(2) {
+    order: 9;
+  }
+  #sp16:not(.compact, .stream) #sp-msg {
+    order: 10;
+  }
+  #sp16:not(.compact, .stream) #sp-lcd {
+    padding: 5px 7px;
+  }
+  #sp16:not(.compact, .stream) .sp-mix :is(input, button) {
+    min-height: 44px;
+  }
+  #sp16:not(.compact, .stream) #sp-pads button {
+    height: clamp(44px, min(19vw, 9dvh, calc((100dvh - 380px) / 4)), 98px);
+  }
+  #sp16 [data-page="grid"] .sp-matrix-scroll {
+    max-height: max(12rem, 100dvh - 255px);
+  }
+  #sp16 [data-page="grid"] .sp-row:first-child {
+    gap: 3px;
+  }
+  #sp16 [data-page="grid"] .sp-row:first-child button {
+    padding-inline: 3px;
+    min-height: 44px;
+    font-size: .72rem;
+  }
+}
+@media (max-height: 490px) and (min-width: 660px) {
+  #sp16:not(.compact, .stream) .sp-head {
+    gap: 4px;
+  }
+  #sp16:not(.compact, .stream) .sp-head button {
+    padding: 3px 4px;
+    min-height: 33px;
+    font-size: 11px;
+  }
+  #sp16:not(.compact, .stream) .sp-head b {
+    font-size: 16px;
+  }
+  #sp16:not(.compact, .stream) .sp-mix {
+    grid-column: 2;
+    grid-row: 3;
+    gap: 4px;
+    align-self: start;
+    margin: 0;
+  }
+  #sp16:not(.compact, .stream) .sp-mix > div {
+    grid-template-columns: 1fr auto;
+    padding: 3px;
+    gap: 0;
+  }
+  #sp16:not(.compact, .stream) .sp-mix input {
+    grid-area: 2/1/3/3;
+    min-height: 26px;
+  }
+  #sp16:not(.compact, .stream) .sp-mix button {
+    min-height: 28px;
+  }
+  #sp16:not(.compact, .stream) .sp-mix output {
+    font-size: 10px;
+  }
+  #sp16:not(.compact, .stream) > .sp-row {
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #sp16:not(.compact, .stream) > .sp-row button {
+    font-size: 10px;
+    min-height: 34px;
+    padding: 1px;
+    overflow-wrap: anywhere;
+  }
+  #sp16:not(.compact, .stream) section:nth-child(2) {
+    grid-row: 5;
+  }
+  #sp16:not(.compact, .stream) #sp-pads button {
+    height: clamp(44px, 14dvh, 62px);
+  }
+}
+@media (min-width: 821px) and (min-height: 491px) {
+  /* The pad bank sets the case height. Pages scroll inside the editor. */
+  #sp16:not(.compact, .stream) .sp-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+  #sp16:not(.compact, .stream) .sp-body > section:nth-child(2) {
+    contain: size;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+  #sp16:not(.compact, .stream) .sp-page {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #85898f #232529;
+  }
+  #sp16:not(.compact, .stream) #sp-msg {
+    min-height: 22px;
+    padding: 2px 6px;
+    font-size: 13px;
+    max-height: 22px;
+    overflow: auto;
+  }
+  #sp16:not(.compact, .stream) [data-page="grid"]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  #sp16:not(.compact, .stream) .sp-matrix-scroll {
+    min-height: 120px;
+    overflow: auto;
+    scroll-padding-top: 28px;
+  }
+  #sp16 .sp-matrix b {
+    position: sticky;
+    top: -4px;
+    z-index: 2;
+    background: #111317;
+  }
+  #sp16 .sp-matrix {
+    min-width: 420px;
+    line-height: 24px;
+  }
+  #sp16 #sp-matrix button[data-cell] {
+    min-height: 24px;
+  }
+}
+@media (min-width: 1050px) {
+  #sp16 .sp-matrix {
+    grid-template-columns: 90px repeat(16, minmax(0, 1fr));
+  }
+  #sp16 #sp-matrix button[data-cell] {
+    scroll-margin-left: 94px;
+  }
+}
+@media (max-width: 820px) and (min-height: 491px), (max-width: 659px) {
+  #sp16:not(.compact, .stream):has([data-page="practice"]:not([hidden]))
+    .sp-body
+    > section:nth-child(2) {
+    order: 4;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  #sp16:not(.compact, .stream) [data-page="practice"] .sp-row {
+    margin-bottom: 4px;
+  }
+  #sp16:not(.compact, .stream) [data-page="practice"] .sp-feedback {
+    padding: 8px;
+    gap: 2px;
+  }
+  #sp16:not(.compact, .stream) [data-page="practice"] .sp-drill {
+    font-size: 12px;
+    line-height: 20px;
+    padding: 5px;
+  }
+  #sp16:not(.compact, .stream)
+    .sp-head:has([data-do="board"]:not([hidden]))
+    :is(
+      [data-do="board"],
+      [data-view="jam"],
+      [data-view="grid"],
+      [data-view="practice"]
+    ) {
+    grid-column: span 3;
+    padding-inline: 1px;
+    white-space: normal;
+    line-height: 1.1;
+  }
+  #sp16:not(.compact, .stream) #sp-meter {
+    width: 20%;
+    margin: 0;
+    bottom: 8px;
+  }
+  #sp16:not(.compact, .stream) #sp-lcd span {
+    max-width: 56%;
+    display: inline-block;
+    vertical-align: bottom;
+  }
+}
+@media (max-height: 490px) and (min-width: 660px) {
+  #sp16:not(.compact, .stream) #sp-meter {
+    width: 30%;
+    margin: 0;
+    bottom: 6px;
+  }
+  #sp16:not(.compact, .stream) #sp-lcd span {
+    max-width: 43%;
+    display: inline-block;
+    vertical-align: bottom;
+  }
+  #sp16:not(.compact, .stream) > .sp-row {
+    grid-template-columns: 1fr 1.45fr repeat(4, 1fr);
+  }
+  #sp16:not(.compact, .stream) > .sp-row [data-do="talk"] {
+    grid-row: 1;
+    grid-column: 6;
+  }
+}
+
+#sp16 #sp-msg:not(:empty) {
+  z-index: 2;
+}
+#sp16:has([data-page="grid"]:not([hidden])) #sp-msg:not(:empty) {
+  position: static;
+}
+#sp16 #sp-grid-pattern {
+  align-self: center;
+}
+#sp16 #sp-matrix button[data-cell]:focus-visible {
+  outline-offset: -2px;
+  outline-color: white;
+}
+#sp16 #sp-matrix button[data-cell]:hover {
+  border-color: #eee;
+}
+
+#sp-key-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#sp16 #sp-key-grid button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 9px;
+  font: 700 12px monospace;
+}
+#sp-key-grid span {
+  opacity: 0.8;
+}
+#sp-key-grid kbd {
+  font: 800 18px monospace;
+  color: var(--led);
+}
+#sp-key-grid [aria-pressed="true"] kbd {
+  color: inherit;
+}
+#sp-key-help {
+  min-height: 3em;
+  line-height: 1.4;
+}
+#sp16 [data-page="keys"] summary {
+  cursor: pointer;
+  padding-block: 7px;
+}
+
+/* The print spans one recessed pad tray. Translucent bevels leave it aligned
+   when a pad lights, so a hit never rescales the artwork. */
+#sp16[data-wrap] {
+  --case: var(--vinyl);
+  --led: var(--edge);
+  background-image:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--vinyl) 78%, transparent),
+      color-mix(in srgb, var(--vinyl) 95%, transparent) 40%,
+      #0b0c12d9
+    ),
+    var(--wrap);
+  background-size: cover;
+  background-position: center;
+  border-color: color-mix(in srgb, var(--edge) 60%, #101018);
+}
+#sp16[data-finish="Industrial"] {
+  border-top-width: 2px;
+  box-shadow:
+    inset 0 5px #fb674a,
+    0 0 0 100vmax #090812b8;
+}
+#sp16[data-wrap] .sp-page {
+  background: #0c0d17be;
+}
+#sp16[data-wrap] .sp-head i,
+#sp16[data-wrap] [data-do="surprise"],
+#sp16[data-wrap] button[data-view][aria-pressed="true"] {
+  background: var(--edge);
+  color: #14151b;
+}
+#sp16[data-wrap] .sp-head small {
+  color: var(--edge);
+}
+#sp16[data-wrap] #sp-lcd {
+  background: #060c13;
+  border-color: #101116;
+}
+#sp16[data-wrap] input[type="range"] {
+  accent-color: var(--edge);
+}
+#sp16[data-wrap] #sp-pads {
+  background:
+    var(--wrap) center / 100% 100% no-repeat,
+    #0d1017;
+  box-shadow:
+    inset 0 0 0 5px #08090c,
+    inset 0 2px 14px 6px #000a,
+    0 1px #fff5;
+}
+#sp16[data-wrap] #sp-pads button:not(.hit) {
+  background: linear-gradient(
+    180deg,
+    #05050aca 0%,
+    #09090e14 36%,
+    transparent 50%,
+    #05050adb 100%
+  );
+  color: white;
+  border-color: #0b0c10;
+  box-shadow:
+    inset 0 1px 1px #fffa,
+    inset 0 -4px #0006,
+    0 2px 1px #08090b,
+    0 0 0 3px #08090b;
+  text-shadow:
+    0 1px 2px black,
+    0 0 3px black;
+}
+#sp16[data-wrap] #sp-pads button.guide {
+  outline-color: white;
+  box-shadow: inset 0 0 20px #fff;
+}
+#sp16[data-wrap] #sp-pads button:not(.hit) kbd {
+  color: var(--edge);
+  background: #06080ae0;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+#sp16[data-wrap] #sp-pads button:not(.hit) b {
+  background: #070910b8;
+  padding: 0 3px 2px;
+  border-radius: 3px;
+}
+#sp16[data-wrap] #sp-pads button.hit {
+  background: var(--edge);
+  color: #11131b;
+  text-shadow: none;
+}
+#sp16 #sp-wraps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#sp16 #sp-wraps button {
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  text-align: left;
+  min-height: 88px;
+  background-size: cover;
+  background-position: center;
+  padding: 7px;
+  white-space: normal;
+  color: white;
+  text-shadow: 0 1px 3px black;
+  border: 2px solid #070910;
+}
+#sp16 #sp-wraps button[aria-pressed="true"] {
+  border-color: var(--swatch);
+  box-shadow: inset 0 0 0 2px black;
+}
+#sp16 #sp-cover {
+  height: clamp(140px, 22vh, 220px);
+  max-height: 220px;
+  background: #0b0c10;
+}
+#sp16 #sp-cover[hidden] {
+  display: none;
+}
+@media (min-width: 821px) {
+  #sp16:not(.stream, .compact) section:nth-child(2) > .sp-row:first-child {
+    gap: 4px;
+  }
+  #sp16:not(.stream, .compact)
+    section:nth-child(2)
+    > .sp-row:first-child
+    button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 510px) {
+  #sp16 #sp-wraps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#sp16 .sp-page h3 {
+  margin: 10px 0 7px;
+  color: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  font-size: 14px;
+  text-align: left;
+}
+#sp16 .sp-page h3:first-child {
+  margin-top: 0;
+}
+#sp16 #sp-scope button {
+  flex: 1;
+  white-space: nowrap;
+}
+#sp16 #sp-scope button[aria-pressed="true"] {
+  color: var(--led);
+  border-color: currentColor;
+  background: #10151b;
+  box-shadow: inset 0 -3px currentColor;
+}
+#sp16 [data-page="share"] [data-do="share"] {
+  background: var(--led);
+  color: #10151b;
+}
+#sp16 [data-page="share"] summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+#sp16 .sp-head [data-view="share"] {
+  border-color: var(--led);
+}
+@media (min-width: 821px) and (max-width: 1040px) {
+  #sp16 .sp-head button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  #sp16 .sp-head {
+    gap: 4px;
+  }
+}
+
+#sp16 #sp-dimensions {
+  font: 12px monospace;
+  opacity: 0.9;
+  margin-left: 8px;
+}
+#sp16 [data-page="share"] h3:not(:first-child) {
+  border-top: 1px solid #92959d69;
+  padding-top: 12px;
+}
+
+/* Switch from the current editor to an uninterrupted bank of playing pads.
+   Keep the same DOM, held notes, transport, panic key and master controls. */
+@media (max-width: 820px) and (min-height: 491px), (max-width: 659px) {
+  #sp16:not(.compact, .stream) .sp-head > b {
+    grid-column: span 6;
+    font-size: clamp(13px, 4vw, 20px);
+  }
+  #sp16:not(.compact, .stream) .sp-head :is([data-do="perform"], [data-do="hide"]) {
+    order: 0;
+    grid-column: span 3;
+    padding-inline: 1px;
+  }
+}
+#sp16.perform .sp-head button:not([data-do="perform"], [data-do="hide"]),
+#sp16.perform .sp-mix,
+#sp16.perform .sp-body > section:nth-child(2),
+#sp16.perform .sp-body > section:first-child > .sp-row,
+#sp16.perform > .sp-row button:not([data-do="play"], [data-do="stop"], [data-do="record"], [data-do="overdub"]) {
+  display: none;
+}
+#sp16.perform:not(.compact, .stream) > .sp-row [data-do="overdub"] {
+  order: 3;
+  grid-column: span 3;
+}
+#sp16.perform:not(.compact, .stream) .sp-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+#sp16.perform:not(.compact, .stream) #sp-pads button {
+  height: clamp(46px, calc((92dvh - 230px) / 4), 154px);
+}
+@media (min-width: 660px) and (max-height: 490px) {
+  #sp16.perform:not(.compact, .stream) #sp-pads button {
+    height: clamp(46px, calc((94dvh - 88px) / 4), 92px);
+  }
+  #sp16.perform:not(.compact, .stream) .sp-mix {
+    display: grid;
+  }
+  #sp16.perform:not(.compact, .stream) > .sp-row {
+    grid-row: 4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #sp16.perform:not(.compact, .stream) > .sp-row [data-do="overdub"] {
+    grid-column: auto;
+    order: 0;
+  }
+}

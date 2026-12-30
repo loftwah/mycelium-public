@@ -1,0 +1,268 @@
+diff --git a/index.html b/index.html
+index 46aa039..c0318cc 100644
+--- a/index.html
++++ b/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+-    <title>Spin Draw</title>
++    <title>Stage Relay</title>
+   </head>
+   <body>
+     <div id="app"></div>
+diff --git a/src/App.tsx b/src/App.tsx
+index 75b1cd4..86c6884 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,3 +1,5 @@
++import { saveDraw } from "./archive.js";
++import { Changeover } from "./Changeover.js";
+ import { useEffect, useRef, useState } from "react";
+ import { round } from "./backend/round.mjs";
+ import { encode, operate, restore } from "./backend/session.mjs";
+@@ -95,16 +97,14 @@ export function App() {
+         warn("Choose a Spin Draw file under 64 KB.");
+     }
+   }
+-  function download() {
++  async function download() {
+     const text = encode(sheet);
++    const request = ++pending.current;
+     showTicket(text);
+-    const link = document.createElement("a");
+-    link.href = URL.createObjectURL(
+-      new Blob([text], { type: "application/json" }),
+-    );
+-    link.download = "spin-draw.json";
+-    link.click();
+-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
++    status("");
++    const saved = await saveDraw(text);
++    if (request === pending.current && !saved)
++      status("Copy the ticket below to keep this draw.");
+   }
+   useEffect(() => {
+     if (!present) return;
+@@ -130,7 +130,7 @@ export function App() {
+               <path d="M10 24h28M15 15h18M15 33h18" />
+             </g>
+           </svg>
+-          Spin Draw
++          Stage Relay
+         </strong>
+         <button
+           disabled={!undo}
+@@ -146,7 +146,7 @@ export function App() {
+       </header>
+       {!result ? (
+         <>
+-          <h1>{teams ? "Who’s together?" : "Who goes first?"}</h1>
++          <h1>{teams ? "Who’s together?" : "Who opens the show?"}</h1>
+           <div className="switch" role="group" aria-label="Draw type">
+             <button
+               aria-pressed={!teams}
+@@ -251,7 +251,7 @@ export function App() {
+         <>
+           <div className="display">
+             <h1 ref={heading} tabIndex={-1}>
+-              {groups ? "Teams" : "Speaking order"}
++              {groups ? "Teams" : "On stage"}
+             </h1>
+             <div
+               className={turns.some((n) => n.length > 11) ? "long" : undefined}
+@@ -287,6 +287,7 @@ export function App() {
+               </div>
+             </div>
+           </div>
++          {!groups && <Changeover key={JSON.stringify([turns, cursor])} upcoming={turns.slice(cursor + 1, cursor + 3)} />}
+           {!groups && (
+             <div className="pair">
+               <button disabled={!cursor} onClick={() => step(-1)}>
+@@ -353,8 +354,7 @@ export function App() {
+               {ticket && (
+                 <div className="saved">
+                   <label>
+-                    Download blocked? Copy this ticket and paste it into Spin
+-                    Draw to resume.
++                    Paste this ticket into Stage Relay or Spin Draw to resume.
+                     <textarea
+                       readOnly
+                       rows={2}
+@@ -399,7 +399,7 @@ export function App() {
+       <footer>
+         {present
+           ? "Use the arrow keys to change speakers. Escape leaves the stage."
+-          : "Reloading clears the draw. Saved files and tickets include every name."}
++          : "Changing acts resets the clock. Save the order before reloading. Saved files and tickets include every name."}
+       </footer>
+     </main>
+   );
+diff --git a/src/Changeover.tsx b/src/Changeover.tsx
+new file mode 100644
+index 0000000..f0f63ce
+--- /dev/null
++++ b/src/Changeover.tsx
+@@ -0,0 +1,56 @@
++import { useEffect, useState } from "react";
++
++const seconds = 90;
++export function Changeover({ upcoming }: { upcoming: string[] }) {
++  const [remaining, setRemaining] = useState(seconds * 1000);
++  const [end, setEnd] = useState<number>();
++  const left = Math.ceil(remaining / 1000);
++  const time = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
++
++  useEffect(() => {
++    if (!end) return;
++    const timer = setInterval(() => {
++      const ms = Math.max(0, end - Date.now());
++      setRemaining(ms);
++      if (!ms) setEnd(undefined);
++    }, 150);
++    return () => clearInterval(timer);
++  }, [end]);
++
++  function toggle() {
++    if (end) {
++      setRemaining(Math.max(0, end - Date.now()));
++      setEnd(undefined);
++    } else {
++      const duration = remaining || seconds * 1000;
++      setRemaining(duration);
++      setEnd(Date.now() + duration);
++    }
++  }
++
++  return (
++    <div className="relay">
++      <div aria-live="polite" aria-atomic="true">
++        {upcoming.map((act, i) => (
++          <div key={act} className="call">
++            <span>{i ? "Stand by" : "Side stage"}</span>
++            <bdi>{act}</bdi>
++          </div>
++        ))}
++        {!upcoming.length && <div>Last act</div>}
++      </div>
++      <div className="switchboard">
++        <span>Changeover</span>
++        <div role="timer">{time}</div>
++        <span role="status">{left === 0 && "Time’s up"}</span>
++      </div>
++      <div className="pair">
++        <button onClick={toggle}>{end ? "Pause" : !left ? "Again" : left < seconds ? "Resume" : "Start clock"}</button>
++        <button disabled={!end && remaining === seconds * 1000} onClick={() => {
++          setEnd(undefined);
++          setRemaining(seconds * 1000);
++        }}>Reset</button>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/archive.ts b/src/archive.ts
+new file mode 100644
+index 0000000..f001f42
+--- /dev/null
++++ b/src/archive.ts
+@@ -0,0 +1,33 @@
++import { connectApp } from "@fungi.computer/agar-browser";
++
++let host: Awaited<ReturnType<typeof connectApp>> | undefined;
++
++if (window.parent !== window) {
++  connectApp({ host: "parent" }).then((session) => {
++    host = session;
++    window.addEventListener("pagehide", () => session.dispose(), { once: true });
++  }).catch(() => {
++    // An unavailable parent leaves local draws and the text ticket available.
++  });
++}
++
++export async function saveDraw(text: string) {
++  const name = "stage-relay.json";
++  const mime = "application/json";
++  if (window.parent !== window) {
++    try {
++      const result = await host?.ui.requestBrowserAction({
++        kind: "saveFile", name, mime, bytes: new TextEncoder().encode(text),
++      });
++      return result?.kind === "saved";
++    } catch {
++      return false;
++    }
++  }
++  const link = document.createElement("a");
++  link.href = URL.createObjectURL(new Blob([text], { type: mime }));
++  link.download = name;
++  link.click();
++  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
++  return true;
++}
+diff --git a/src/draw.css b/src/draw.css
+index 7fca8e5..7dbfa27 100644
+--- a/src/draw.css
++++ b/src/draw.css
+@@ -419,3 +419,41 @@ select {
+ @media (forced-colors: active) {
+   select { appearance: auto; }
+ }
++:root { --ink: #181a1e; --signal: #ff8755; --paper: #f7f8fa; }
++svg, .present svg { fill: #e94700; }
++.go:enabled, .present .go:enabled {
++  background: #ff762e;
++  border-color: #d64100;
++  color: #171819;
++  box-shadow: 0 3px #b64212;
++}
++.relay {
++  background: var(--ink);
++  color: white;
++  border-radius: 10px;
++  padding: 16px;
++  margin: 6px auto 0;
++  width: min(100%, 40rem);
++  overflow-wrap: anywhere;
++}
++.relay button { color: var(--ink); }
++.relay .call, .switchboard {
++  display: flex;
++  align-items: baseline;
++  gap: 8px;
++  flex-wrap: wrap;
++  justify-content: space-between;
++  border-top: 1px solid #595d65;
++  padding: 5px 0;
++}
++.relay span {
++  font: bold .875rem/1.4 "SFMono-Regular", Menlo, monospace;
++  text-transform: uppercase;
++  color: #d4d6d9;
++}
++.call bdi { font-weight: 700; font-size: clamp(1.1rem, 4vw, 1.75rem); }
++.switchboard [role=timer] { font: bold 2.1rem/1.1 monospace; color: var(--signal); }
++.switchboard [role=status] { color: var(--signal); margin: 0; }
++.switchboard [role=status]:empty { display: none; }
++.present { justify-content: start; }
++.present .stage > * { font-size: clamp(2.4rem, min(11vw, 13vh), 8rem); }
+diff --git a/src/main.tsx b/src/main.tsx
+index da6a069..377a944 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,2 +1 @@
+-import { connectApp } from "@fungi.computer/agar-browser";
+ import { createRoot } from "react-dom/client";
+@@ -7,13 +6 @@ if (!root) throw new Error("App mount is missing.");
+ createRoot(root).render(<App />);
+-// An unavailable parent must never block the local draw.
+-if (window.parent !== window) {
+-  connectApp({ host: "parent" })
+-    .then((session) => {
+-      window.addEventListener("pagehide", () => session.dispose(), {
+-        once: true,
+-      });
+-    })
+-    .catch(() =>
+-      console.warn("Host session unavailable. Local draws still work."),
+-    );
+-}

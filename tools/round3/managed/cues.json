@@ -1,0 +1,14 @@
+[
+  {
+    "seconds": 1,
+    "direction": "Cue the lights"
+  },
+  {
+    "seconds": 2,
+    "direction": "Lift the shutter"
+  },
+  {
+    "seconds": 3,
+    "direction": "Hold on the last train"
+  }
+]
