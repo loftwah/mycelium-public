@@ -2,6 +2,8 @@
 
 **Operation Mycelium · 29–30 December 2026 · Stopped with zero of the five priority apps accepted on the hosted Fungi Team.**
 
+[Public source and portable tests](https://github.com/loftwah/mycelium-public) · [39 issues and acceptance checks](https://github.com/loftwah/mycelium-public/blob/main/issues/README.md) · [Change history](https://github.com/loftwah/mycelium-public/blob/main/CHANGES.md)
+
 ## Could a friend use the same app on Fungi?
 
 Could you open Fungi on your phone, use the same Spin that people use on Maestro, make a wheel of your own and send it to a friend? Could that friend open the right wheel, play it and keep their own version without the developer setting anything up for them?
